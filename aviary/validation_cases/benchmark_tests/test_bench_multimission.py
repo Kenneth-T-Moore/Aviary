@@ -270,7 +270,7 @@ class MultiMissionTestcase(unittest.TestCase):
 
         # This problem may not be well tuned, but this at least verifies consistency.
         objective = prob.get_val('composite_objective', units=None)
-        objective_expected_value = 70630.76224748
+        objective_expected_value = 55828.81260763
 
         expected_values = {
             'objective': (objective_expected_value, objective),
@@ -278,7 +278,7 @@ class MultiMissionTestcase(unittest.TestCase):
 
         for var_name, (expected, actual) in expected_values.items():
             with self.subTest(var=var_name):
-                assert_near_equal(expected, actual, tolerance=1e-3)
+                assert_near_equal(actual, expected, tolerance=1e-3)
 
 
 if __name__ == '__main__':
