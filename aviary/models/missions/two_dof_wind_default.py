@@ -11,7 +11,7 @@ _aero_subsystem_options = {
 }
 
 phase_info = {
-    'pre_mission': {'include_takeoff': False, 'optimize_mass': True},
+    'pre_mission': {'include_takeoff': True, 'optimize_mass': True},
     'climb': {
         'subsystem_options': _aero_subsystem_options,
         'user_options': {
@@ -34,7 +34,7 @@ phase_info = {
             'velocity_final': (450.0, 'kn'),
             'distance_ref': (170.0, 'NM'),
             'distance_initial': (0.0, 'NM'),
-            'mass_ref': (145454.0, 'lbm'),
+            'mass_ref': (155000.0, 'lbm'),
             'no_descent': (True, 'unitless'),
             'angle_of_attack_bounds': ((-5.0, 25.0), 'deg'),
             'altitude_bounds': ((0.0, 35000.0), 'ft'),
@@ -75,10 +75,9 @@ phase_info = {
             'altitude_ref': (35000.0, 'ft'),
             'altitude_final': (35000.0, 'ft'),
             'velocity_ref': (500.0, 'kn'),
-            'velocity_initial': (450.0, 'kn'),
             'velocity_final': (450.0, 'kn'),
             'distance_ref': (1883.0, 'NM'),
-            'mass_ref': (145454.0, 'lbm'),
+            'mass_ref': (155000.0, 'lbm'),
             'flight_path_angle_ref': (15, 'deg'),
             'angle_of_attack_bounds': ((-5.0, 25.0), 'deg'),
             # A zero-width band forces flight_path_angle to be exactly 0 (trimmed
@@ -130,10 +129,9 @@ phase_info = {
             'altitude_final': (30, 'ft'),
             'altitude_constraint_ref': (35000.0, 'ft'),
             'velocity_ref': (500.0, 'kn'),
-            'velocity_initial': (450.0, 'kn'),
             'velocity_final': (250.0, 'kn'),
             'distance_ref': (2000.0, 'NM'),
-            'mass_ref': (145454.0, 'lbm'),
+            'mass_ref': (155000.0, 'lbm'),
             'flight_path_angle_ref': (15, 'deg'),
             'no_climb': (True, 'unitless'),
             'angle_of_attack_bounds': ((-5.0, 25.0), 'deg'),
