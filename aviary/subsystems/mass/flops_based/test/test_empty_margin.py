@@ -1,11 +1,13 @@
 import unittest
 
 import openmdao.api as om
+from openmdao.utils.testing_utils import use_tempdirs
 from parameterized import parameterized
 
 from aviary.subsystems.mass.flops_based.empty_margin import EmptyMassMargin
 from aviary.utils.test_utils.variable_test import assert_match_varnames
 from aviary.validation_cases.validation_tests import (
+    Version,
     flops_validation_test,
     get_flops_case_names,
     get_flops_options,
@@ -14,6 +16,7 @@ from aviary.validation_cases.validation_tests import (
 from aviary.variable_info.variables import Aircraft
 
 
+@use_tempdirs
 class EmptyMassMarginTest(unittest.TestCase):
     def setUp(self):
         self.prob = om.Problem()
@@ -34,15 +37,17 @@ class EmptyMassMarginTest(unittest.TestCase):
         prob.setup(check=False, force_alloc_complex=True)
 
         flops_validation_test(
+            self,
             prob,
             case_name,
             input_keys=[
                 Aircraft.Propulsion.MASS,
                 Aircraft.Design.STRUCTURE_MASS,
-                Aircraft.Design.SYSTEMS_EQUIP_MASS,
+                Aircraft.Design.SYSTEMS_AND_EQUIPMENT_MASS,
                 Aircraft.Design.EMPTY_MASS_MARGIN_SCALER,
             ],
             output_keys=Aircraft.Design.EMPTY_MASS_MARGIN,
+            version=Version.TRANSPORT_and_BWB,
             tol=1e-3,
             atol=2e-11,
         )

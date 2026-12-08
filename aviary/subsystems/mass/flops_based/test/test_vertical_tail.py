@@ -1,7 +1,8 @@
 import unittest
 
 import openmdao.api as om
-from openmdao.utils.assert_utils import assert_check_partials
+from openmdao.utils.assert_utils import assert_check_partials, assert_near_equal
+from openmdao.utils.testing_utils import use_tempdirs
 from parameterized import parameterized
 
 from aviary.subsystems.mass.flops_based.vertical_tail import AltVerticalTailMass, VerticalTailMass
@@ -16,6 +17,7 @@ from aviary.validation_cases.validation_tests import (
 from aviary.variable_info.variables import Aircraft, Mission
 
 
+@use_tempdirs
 class VerticalTailMassTest(unittest.TestCase):
     def setUp(self):
         self.prob = om.Problem()
@@ -36,54 +38,51 @@ class VerticalTailMassTest(unittest.TestCase):
         prob.setup(check=False, force_alloc_complex=True)
 
         flops_validation_test(
+            self,
             prob,
             case_name,
             input_keys=[
                 Aircraft.VerticalTail.AREA,
                 Aircraft.VerticalTail.TAPER_RATIO,
-                Mission.Design.GROSS_MASS,
+                Aircraft.Design.GROSS_MASS,
                 Aircraft.VerticalTail.MASS_SCALER,
             ],
             output_keys=Aircraft.VerticalTail.MASS,
-            version=Version.TRANSPORT,
+            version=Version.TRANSPORT_and_BWB,
         )
 
     def test_IO(self):
         assert_match_varnames(self.prob.model)
 
+    def test_alt_gravity(self):
+        prob = self.prob
 
-class VerticalTailMassTest2(unittest.TestCase):
-    """Test mass-weight conversion."""
-
-    def setUp(self):
-        import aviary.subsystems.mass.flops_based.vertical_tail as vtail
-
-        vtail.GRAV_ENGLISH_LBM = 1.1
-
-    def tearDown(self):
-        import aviary.subsystems.mass.flops_based.vertical_tail as vtail
-
-        vtail.GRAV_ENGLISH_LBM = 1.0
-
-    def test_case(self):
-        prob = om.Problem()
         prob.model.add_subsystem(
             'vertical_tail',
-            VerticalTailMass(),
+            VerticalTailMass(**{Mission.GRAVITY: (30, 'ft/s**2')}),
             promotes_inputs=['*'],
             promotes_outputs=['*'],
         )
 
-        prob.model_options['*'] = get_flops_options('N3CC', preprocess=True)
-
         prob.setup(check=False, force_alloc_complex=True)
-        prob.set_val(Aircraft.VerticalTail.AREA, 100, 'ft**2')
-        prob.set_val(Mission.Design.GROSS_MASS, 1000.0, 'lbm')
 
-        partial_data = prob.check_partials(out_stream=None, method='cs')
-        assert_check_partials(partial_data, atol=1e-12, rtol=1e-12)
+        prob.set_val(Aircraft.Design.GROSS_MASS, 100000, 'lbm')
+        prob.set_val(Aircraft.VerticalTail.AREA, 250, 'ft**2')
+        prob.set_val(Aircraft.VerticalTail.TAPER_RATIO, 0.33, 'unitless')
+        prob.set_val(Aircraft.VerticalTail.MASS_SCALER, 1.0, 'unitless')
+
+        prob.run_model()
+
+        with self.subTest(var='vertical_tail_mass'):
+            actual = prob.get_val(Aircraft.VerticalTail.MASS, units='lbm')
+            assert_near_equal(actual, 898.1766089260108, 1e-10)
+
+        with self.subTest(check='partials'):
+            partial_data = prob.check_partials(out_stream=None, method='cs')
+            assert_check_partials(partial_data, atol=2e-12, rtol=1e-12)
 
 
+@use_tempdirs
 class AltVerticalTailMassTest(unittest.TestCase):
     def setUp(self):
         self.prob = om.Problem()
@@ -102,6 +101,7 @@ class AltVerticalTailMassTest(unittest.TestCase):
         prob.setup(check=False, force_alloc_complex=True)
 
         flops_validation_test(
+            self,
             prob,
             case_name,
             input_keys=[Aircraft.VerticalTail.AREA, Aircraft.VerticalTail.MASS_SCALER],

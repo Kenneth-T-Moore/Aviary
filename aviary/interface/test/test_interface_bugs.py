@@ -4,17 +4,18 @@ from copy import deepcopy
 import openmdao.api as om
 from openmdao.utils.testing_utils import use_tempdirs
 
-from aviary.interface.default_phase_info.height_energy import phase_info as ph_in
-from aviary.interface.methods_for_level2 import AviaryProblem
-from aviary.subsystems.subsystem_builder_base import SubsystemBuilderBase
+from aviary.core.aviary_problem import AviaryProblem
+from aviary.subsystems.subsystem_builder import SubsystemBuilder
 from aviary.utils.functions import get_aviary_resource_path
+from aviary.validation_cases.validation_data.test_models.GwFm_phase_info import phase_info as ph_in
+from aviary.variable_info.functions import add_aviary_input, add_aviary_output
 from aviary.variable_info.variables import Aircraft
 
 
 class WingWeightSubsys(om.ExplicitComponent):
     def setup(self):
-        self.add_input(Aircraft.Engine.MASS, 1.0, units='lbm')
-        self.add_output(Aircraft.Canard.ASPECT_RATIO, 1.0, units='unitless')
+        add_aviary_input(self, Aircraft.Engine.MASS, units='lbm')
+        add_aviary_output(self, Aircraft.Canard.ASPECT_RATIO, units='unitless')
         self.add_output('Tail', 1.0, units='unitless')
 
         self.declare_partials(Aircraft.Canard.ASPECT_RATIO, Aircraft.Engine.MASS, val=2.0)
@@ -25,13 +26,18 @@ class WingWeightSubsys(om.ExplicitComponent):
         outputs['Tail'] = 0.7 * inputs[Aircraft.Engine.MASS]
 
 
-class WingWeightBuilder(SubsystemBuilderBase):
+class WingWeightBuilder(SubsystemBuilder):
     """Prototype of a subsystem that overrides an aviary internally computed var."""
 
-    def __init__(self, name='wing_weight'):
-        super().__init__(name)
+    _default_name = 'wing_weight'
 
-    def build_post_mission(self, aviary_inputs):
+    def build_post_mission(
+        self,
+        aviary_inputs=None,
+        mission_info=None,
+        subsystem_options=None,
+        phase_mission_bus_lengths=None,
+    ):
         """
         Build an OpenMDAO system for the pre-mission computations of the subsystem.
 
@@ -59,28 +65,21 @@ class WingWeightBuilder(SubsystemBuilderBase):
 class PreMissionGroupTest(unittest.TestCase):
     def test_post_mission_promotion(self):
         phase_info = deepcopy(ph_in)
-        phase_info['post_mission'] = {}
         phase_info['post_mission']['include_landing'] = False
-        phase_info['post_mission']['external_subsystems'] = [
-            WingWeightBuilder(name='wing_external')
-        ]
 
         prob = AviaryProblem()
 
-        csv_path = get_aviary_resource_path('models/test_aircraft/aircraft_for_bench_GwFm.csv')
+        csv_path = get_aviary_resource_path(
+            'validation_cases/validation_data/test_models/aircraft_for_bench_GwFm.csv'
+        )
         prob.load_inputs(csv_path, phase_info)
+        prob.load_external_subsystems(
+            external_subsystems=[WingWeightBuilder(name='wing_external')],
+        )
 
-        # Preprocess inputs
         prob.check_and_preprocess_inputs()
 
-        prob.add_pre_mission_systems()
-
-        prob.add_phases()
-
-        prob.add_post_mission_systems()
-
-        # Link phases and variables
-        prob.link_phases()
+        prob.build_model()
 
         prob.add_driver('SLSQP', verbosity=0)
 
@@ -92,27 +91,23 @@ class PreMissionGroupTest(unittest.TestCase):
 
     def test_serial_phase_group(self):
         phase_info = deepcopy(ph_in)
-        phase_info['post_mission'] = {}
         phase_info['post_mission']['include_landing'] = False
-        phase_info['post_mission']['external_subsystems'] = [
-            WingWeightBuilder(name='wing_external')
-        ]
 
         prob = AviaryProblem()
 
-        csv_path = get_aviary_resource_path('models/test_aircraft/aircraft_for_bench_GwFm.csv')
+        csv_path = get_aviary_resource_path(
+            'validation_cases/validation_data/test_models/aircraft_for_bench_GwFm.csv'
+        )
         prob.load_inputs(csv_path, phase_info)
+        prob.load_external_subsystems(
+            external_subsystems=[WingWeightBuilder(name='wing_external')],
+        )
 
-        # Preprocess inputs
         prob.check_and_preprocess_inputs()
 
         prob.add_pre_mission_systems()
-
         prob.add_phases(parallel_phases=False)
-
         prob.add_post_mission_systems()
-
-        # Link phases and variables
         prob.link_phases()
 
         prob.add_driver('SLSQP', verbosity=0)
@@ -123,7 +118,9 @@ class PreMissionGroupTest(unittest.TestCase):
 
         prob.setup()
 
-        assert not isinstance(prob.traj.phases, om.ParallelGroup)
+        assert not isinstance(
+            prob.model.traj.phases, om.ParallelGroup
+        )  # See issue #1186. redo for multimissions
 
 
 if __name__ == '__main__':

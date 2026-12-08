@@ -4,7 +4,7 @@ import numpy as np
 import openmdao.api as om
 
 from aviary.variable_info.functions import add_aviary_input, add_aviary_option
-from aviary.variable_info.variables import Aircraft, Mission
+from aviary.variable_info.variables import Aircraft
 
 
 class DragPolar(om.ExplicitComponent):
@@ -45,5 +45,5 @@ class DragPolar(om.ExplicitComponent):
         add_aviary_input(self, Aircraft.VerticalTail.CHARACTERISTIC_LENGTH, units='ft')
         add_aviary_input(self, Aircraft.Wing.CHARACTERISTIC_LENGTH, units='ft')
 
-        add_aviary_input(self, Mission.Design.MACH, units='unitless')
-        add_aviary_input(self, Mission.Design.LIFT_COEFFICIENT, units='unitless')
+        add_aviary_input(self, Aircraft.Design.MACH, units='unitless')
+        add_aviary_input(self, Aircraft.Design.LIFT_COEFFICIENT, units='unitless')

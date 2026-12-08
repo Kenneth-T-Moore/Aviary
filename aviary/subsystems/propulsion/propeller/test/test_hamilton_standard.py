@@ -4,14 +4,13 @@ import numpy as np
 import openmdao.api as om
 from openmdao.utils.assert_utils import assert_check_partials, assert_near_equal
 
-from aviary.constants import RHO_SEA_LEVEL_ENGLISH
 from aviary.subsystems.propulsion.propeller.hamilton_standard import (
     HamiltonStandard,
     PostHamiltonStandard,
     PreHamiltonStandard,
 )
+from aviary.utils.aviary_values import AviaryValues
 from aviary.variable_info.functions import setup_model_options
-from aviary.variable_info.options import get_option_defaults
 from aviary.variable_info.variables import Aircraft, Dynamic
 
 
@@ -86,7 +85,7 @@ class HamiltonStandardTest(unittest.TestCase):
     """Test computation in HamiltonStandard class."""
 
     def setUp(self):
-        options = get_option_defaults()
+        options = AviaryValues()
         options.set_val(Aircraft.Engine.Propeller.NUM_BLADES, val=4, units='unitless')
 
         prob = om.Problem()
@@ -162,7 +161,7 @@ class PostHamiltonStandardTest(unittest.TestCase):
         )
         prob.set_val(
             Dynamic.Atmosphere.DENSITY,
-            np.array([1.0001, 1.0001, 0.4482]) * RHO_SEA_LEVEL_ENGLISH,
+            np.array([1.0001, 1.0001, 0.4482]) * 0.0023769,  # Sea level
             units='slug/ft**3',
         )
         prob.set_val(Aircraft.Engine.Propeller.DIAMETER, 10.0, units='ft')
@@ -193,12 +192,9 @@ class PostHamiltonStandardTest(unittest.TestCase):
             compact_print=True,
             show_only_incorrect=True,
             form='central',
-            method='fd',
-            minimum_step=1e-12,
-            abs_err_tol=5.0e-4,
-            rel_err_tol=5.0e-5,
+            method='cs',
         )
-        assert_check_partials(partial_data, atol=5e-4, rtol=1e-4)
+        assert_check_partials(partial_data, atol=1e-7, rtol=1e-7)
 
 
 if __name__ == '__main__':

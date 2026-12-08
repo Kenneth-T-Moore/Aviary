@@ -1,8 +1,8 @@
 import math
+from collections.abc import Iterator
 from dataclasses import dataclass
 from enum import IntEnum
 from string import Template
-from typing import Iterator, List, Tuple
 
 import openmdao.api as om
 from openmdao.utils.om_warnings import issue_warning
@@ -94,7 +94,7 @@ class Quad3D:
         A list of the Point3Ds that define the quadrilateral.
     """
 
-    vertices: List[Point3D]
+    vertices: list[Point3D]
 
     def __post_init__(self):
         if len(self.vertices) != 4:
@@ -110,7 +110,7 @@ class Quad3D:
         reflected_vertices = [vertex.reflected_copy(axis) for vertex in self.vertices]
         return Quad3D(reflected_vertices)
 
-    def edges(self) -> Iterator[Tuple[Point3D, Point3D]]:
+    def edges(self) -> Iterator[tuple[Point3D, Point3D]]:
         """Yield each pair of adjacent vertices as edges."""
         for i in range(4):
             yield self.vertices[i], self.vertices[(i + 1) % 4]
@@ -206,7 +206,7 @@ class AircraftModelReaderError(Exception):
         self.msg = msg
 
 
-class AircraftModelReader(object):
+class AircraftModelReader:
     """
     Class used to read a case recorder file and provide methods to get Aviary variables.
 
@@ -222,7 +222,7 @@ class AircraftModelReader(object):
     _cr : CaseReader
         CaseReader object.
     _problem_metadata : dict
-        Metadata about the problem, including the system hierachy and connections.
+        Metadata about the problem, including the system hierarchy and connections.
     _final_case : str
         Final Problem case from the case recorder file.
     """
@@ -333,7 +333,7 @@ class AircraftModelReader(object):
         return value
 
 
-class Fuselage(object):
+class Fuselage:
     """
     Class used to represent the fuselage of the aircraft.
 
@@ -388,7 +388,7 @@ class Fuselage(object):
         return self._radius
 
 
-class VerticalTail(object):
+class VerticalTail:
     """
     Class used to represent the vertical tail of the aircraft.
 
@@ -498,7 +498,7 @@ class VerticalTail(object):
         return entities
 
 
-class HorizontalWing(object):
+class HorizontalWing:
     """
     Class used to represent a horizontal (main or tail) wing of the aircraft.
 
@@ -695,7 +695,7 @@ class HorizontalWing(object):
         return self._vertical_position
 
 
-class Engines(object):
+class Engines:
     """
     Class used to represent the engines of the aircraft.
 
@@ -736,7 +736,7 @@ class Engines(object):
         self._engine_diameter = None
         self._engine_length = None
         self._engine_locations_on_wing = None
-        self._has_propellers = None
+        # self._has_propellers = None
 
     def read_variables(self):
         """Read the variables from the final case that are needed to define the engines."""
@@ -753,12 +753,12 @@ class Engines(object):
             self._engine_locations_on_wing = self._reader.get_variable_from_aviary_options(
                 av.Aircraft.Engine.WING_LOCATIONS
             )
-            try:
-                self._has_propellers = self._reader.get_variable_from_case(
-                    av.Aircraft.Engine.HAS_PROPELLERS
-                )
-            except AircraftModelReaderError:
-                self._has_propellers = False
+            # try:
+            #     self._has_propellers = self._reader.get_variable_from_case(
+            #         av.Aircraft.Engine.HAS_PROPELLERS
+            #     )
+            # except AircraftModelReaderError:
+            #     self._has_propellers = False
         except AircraftModelReaderError as e:
             print(f'Warning: Unable to read engine variables due to the error: {e} ')
             raise
@@ -792,28 +792,28 @@ class Engines(object):
                         <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage} {-distance_from_fuselage}" radius="{self._engine_diameter / 2}" height="{self._engine_length}" 
                             rotation="0 90 0" color="white"></a-cylinder>
                 """
-                if self._has_propellers:
-                    propeller_blade_radius = (
-                        self._engine_diameter / 10.0
-                    )  # arbitrary fraction of engine diameter
-                    propeller_blade_length = self._engine_diameter * 2.0
-                    entities += f"""
-                            <!-- engine -->
-                            <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}" 
-                                rotation="90 135 0" color="grey"></a-cylinder>
-                            <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}" 
-                                rotation="90 45 0" color="grey"></a-cylinder>
-                            <!-- engine -->
-                            <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {-distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}" 
-                                rotation="90 135 0" color="grey"></a-cylinder>
-                            <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {-distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}" 
-                                rotation="90 45 0" color="grey"></a-cylinder>
-                    """
+                # if self._has_propellers:
+                #     propeller_blade_radius = (
+                #         self._engine_diameter / 10.0
+                #     )  # arbitrary fraction of engine diameter
+                #     propeller_blade_length = self._engine_diameter * 2.0
+                #     entities += f"""
+                #             <!-- engine -->
+                #             <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}"
+                #                 rotation="90 135 0" color="grey"></a-cylinder>
+                #             <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}"
+                #                 rotation="90 45 0" color="grey"></a-cylinder>
+                #             <!-- engine -->
+                #             <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {-distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}"
+                #                 rotation="90 135 0" color="grey"></a-cylinder>
+                #             <a-cylinder id="cylinder" position="{distance_above_fuselage} {distance_along_fuselage + self._engine_length / 2 + propeller_blade_radius} {-distance_from_fuselage}" radius="{propeller_blade_radius}" height="{propeller_blade_length}"
+                #                 rotation="90 45 0" color="grey"></a-cylinder>
+                #     """
 
         return entities
 
 
-class Aircraft3DModel(object):
+class Aircraft3DModel:
     """
     Class used to represent the 3D model of the aircraft. The A-Frame library
     is used to draw the 3D model in the Web page.

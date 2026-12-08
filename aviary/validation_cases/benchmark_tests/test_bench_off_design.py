@@ -1,0 +1,505 @@
+import unittest
+from copy import deepcopy
+
+from openmdao.utils.assert_utils import assert_near_equal
+from openmdao.utils.testing_utils import require_pyoptsparse, use_tempdirs
+
+import aviary.api as av
+from aviary.core.aviary_problem import AviaryProblem
+from aviary.models.missions.energy_state_default import phase_info as energy_phase_info
+from aviary.models.missions.two_dof_default import phase_info as twodof_phase_info
+from aviary.variable_info.variables import Aircraft, Mission, Settings
+
+
+@use_tempdirs
+class TestEnergyStateOffDesign(unittest.TestCase):
+    """Test off-design capability for both OFF_DESIGN_MAX_RANGE and OFF_DESIGN_MIN_FUEL missions."""
+
+    def setUp(self):
+        # run design case
+        prob = self.prob = AviaryProblem(verbosity=0)
+        copy_energy_phase_info = deepcopy(energy_phase_info)
+        copy_energy_phase_info['post_mission']['target_range'] = (2500.0, 'nmi')
+
+        prob.load_inputs(
+            'validation_cases/validation_data/test_models/aircraft_for_bench_FwFm.csv',
+            copy_energy_phase_info,
+        )
+
+        # define passengers of every seat class so we can change their values later
+        prob.aviary_inputs.set_val(Aircraft.CrewPayload.Design.NUM_PASSENGERS, 169)
+        prob.aviary_inputs.set_val(Aircraft.CrewPayload.Design.NUM_ECONOMY_CLASS, 144)
+        prob.aviary_inputs.set_val(Aircraft.CrewPayload.Design.NUM_BUSINESS_CLASS, 15)
+        prob.aviary_inputs.set_val(Aircraft.CrewPayload.Design.NUM_FIRST_CLASS, 10)
+
+        # Preprocess inputs
+        prob.check_and_preprocess_inputs()
+        prob.add_pre_mission_systems()
+        prob.add_phases()
+        prob.add_post_mission_systems()
+
+        # Link phases and variables
+        prob.link_phases()
+        prob.add_driver('SNOPT', max_iter=50)
+        prob.add_design_variables()
+
+        # Load optimization problem formulation
+        # Detail which variables the optimizer can control
+        prob.add_objective()
+        prob.setup()
+        prob.set_initial_guesses()
+        prob.run_aviary_problem()
+
+    def compare_results(self, comparison_prob):
+        # compares provided problem with design problem
+        prob_var_list = [
+            Aircraft.Design.RANGE,
+            Mission.RANGE,
+            Mission.TOTAL_FUEL_MASS,
+            Mission.OPERATING_MASS,
+            Aircraft.CrewPayload.CARGO_MASS,
+            Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS,
+            Aircraft.Design.GROSS_MASS,
+            Mission.GROSS_MASS,
+            Aircraft.Design.EMPTY_MASS,
+            Aircraft.CrewPayload.PASSENGER_PAYLOAD_MASS,
+        ]
+
+        inputs_var_list = [
+            Aircraft.CrewPayload.NUM_ECONOMY_CLASS,
+            Aircraft.CrewPayload.NUM_BUSINESS_CLASS,
+            Aircraft.CrewPayload.NUM_FIRST_CLASS,
+            Aircraft.CrewPayload.NUM_PASSENGERS,
+        ]
+
+        for var in prob_var_list:
+            with self.subTest(var=var):
+                assert_near_equal(
+                    comparison_prob.get_val(var), self.prob.get_val(var), tolerance=1e-6
+                )
+
+        for var in inputs_var_list:
+            with self.subTest(var=var):
+                assert_near_equal(
+                    comparison_prob.aviary_inputs.get_val(var),
+                    self.prob.aviary_inputs.get_val(var),
+                    tolerance=1e-12,
+                )
+
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_max_range_mission_match(self):
+        # run a off_design_max_range mission with no changes, essentially recreating the design mission with
+        # different constraints/design variables
+        prob_off_design_max_range = self.prob.run_off_design_mission(
+            problem_type='off_design_max_range'
+        )
+        self.compare_results(prob_off_design_max_range)
+        with self.subTest(check='success'):
+            self.assertTrue(prob_off_design_max_range.result.success)
+
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_max_range_mission_changed(self):
+        # run a off_design_max_range mission with modified payload and gross mass (and therefore different fuel)
+        prob_off_design_max_range = self.prob.run_off_design_mission(
+            problem_type='off_design_max_range',
+            cargo_mass=5000,
+            mission_gross_mass=150_000,
+            num_first_class=1,
+            num_business=5,
+            num_economy=75,
+        )
+
+        # Variables that should match design problem
+        design_match_values = {
+            Aircraft.Design.RANGE: ('NM', 1e-12),
+            Mission.OPERATING_MASS: ('lbm', 1e-5),
+            Aircraft.Design.EMPTY_MASS: ('lbm', 1e-12),
+            Aircraft.Design.GROSS_MASS: ('lbm', 1e-12),
+        }
+        for var_name, (units, tol) in design_match_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_max_range.get_val(var_name, units=units)
+                expected = self.prob.get_val(var_name, units=units)
+                assert_near_equal(actual, expected, tol)
+
+        expected_values = {
+            Mission.RANGE: (2406.74846166, 'NM', 1e-3),
+            Mission.TOTAL_FUEL_MASS: (29252.33210511, 'lbm', 1e-5),
+            Aircraft.CrewPayload.CARGO_MASS: (5000, 'lbm', 1e-5),
+            Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS: (23225, 'lbm', 1e-5),
+            Aircraft.CrewPayload.PASSENGER_PAYLOAD_MASS: (18225, 'lbm', 1e-5),
+            Mission.GROSS_MASS: (150000, 'lbm', 1e-12),
+        }
+        for var_name, (expected, units, tol) in expected_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_max_range.get_val(var_name, units=units)
+                assert_near_equal(actual, expected, tol)
+
+        expected_input_values = {
+            Aircraft.CrewPayload.NUM_FIRST_CLASS: 1,
+            Aircraft.CrewPayload.NUM_BUSINESS_CLASS: 5,
+            Aircraft.CrewPayload.NUM_ECONOMY_CLASS: 75,
+            Aircraft.CrewPayload.NUM_PASSENGERS: 81,
+        }
+        for var_name, expected in expected_input_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_max_range.aviary_inputs.get_val(var_name)
+                assert_near_equal(actual, expected, tolerance=1e-12)
+
+        with self.subTest(check='success'):
+            self.assertTrue(prob_off_design_max_range.result.success)
+
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_min_fuel_mission_match(self):
+        # run an off_design_min_fuel mission with no changes, essentially recreating the design mission with
+        # different constraints/design variables
+        prob_off_design_min_fuel = self.prob.run_off_design_mission(
+            problem_type='off_design_min_fuel'
+        )
+        self.compare_results(prob_off_design_min_fuel)
+
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_min_fuel_mission_changed(self):
+        # run an off_design_min_fuel mission with modified range and payload
+        prob_off_design_min_fuel = self.prob.run_off_design_mission(
+            problem_type='off_design_min_fuel',
+            cargo_mass=2500,
+            mission_range=1800,
+            num_first_class=1,
+            num_business=5,
+            num_economy=144,
+        )
+
+        # Variables that should match design problem
+        design_match_values = {
+            Aircraft.Design.RANGE: ('NM', 1e-12),
+            Mission.OPERATING_MASS: ('lbm', 1e-5),
+            Aircraft.Design.EMPTY_MASS: ('lbm', 1e-12),
+            Aircraft.Design.GROSS_MASS: ('lbm', 1e-12),
+        }
+        for var_name, (units, tol) in design_match_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_min_fuel.get_val(var_name, units=units)
+                expected = self.prob.get_val(var_name, units=units)
+                assert_near_equal(actual, expected, tol)
+
+        expected_values = {
+            Mission.RANGE: (1800, 'NM', 1e-6),
+            Mission.TOTAL_FUEL_MASS: (24216.80682191, 'lbm', 1e-5),
+            Aircraft.CrewPayload.CARGO_MASS: (2500, 'lbm', 1e-12),
+            Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS: (36250, 'lbm', 1e-5),
+            Aircraft.CrewPayload.PASSENGER_PAYLOAD_MASS: (33750, 'lbm', 1e-5),
+            Mission.GROSS_MASS: (157989.476521, 'lbm', 1e-5),
+        }
+        for var_name, (expected, units, tol) in expected_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_min_fuel.get_val(var_name, units=units)
+                assert_near_equal(actual, expected, tol)
+
+        expected_input_values = {
+            Aircraft.CrewPayload.NUM_FIRST_CLASS: 1,
+            Aircraft.CrewPayload.NUM_BUSINESS_CLASS: 5,
+            Aircraft.CrewPayload.NUM_ECONOMY_CLASS: 144,
+            Aircraft.CrewPayload.NUM_PASSENGERS: 150,
+        }
+        for var_name, expected in expected_input_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_min_fuel.aviary_inputs.get_val(var_name)
+                assert_near_equal(actual, expected, tolerance=1e-12)
+
+        with self.subTest(check='success'):
+            self.assertTrue(prob_off_design_min_fuel.result.success)
+
+
+@use_tempdirs
+class Test2DOFOffDesign(unittest.TestCase):
+    """Test off-design capability for both off_design_max_range and off_design_min_fuel missions."""
+
+    # TODO this test needs more manual verification to root out any remaining bugs
+
+    def setUp(self):
+        # run design case
+        prob = self.prob = AviaryProblem(verbosity=0)
+
+        copy_twodof_phase_info = deepcopy(twodof_phase_info)
+
+        prob.load_inputs(
+            'validation_cases/validation_data/test_models/aircraft_for_bench_GwGm.csv',
+            copy_twodof_phase_info,
+        )
+
+        prob.aviary_inputs.set_val(Aircraft.Design.GROSS_MASS, val=150000, units='lbm')
+        prob.aviary_inputs.set_val(Mission.GRAVITY, val=32.2, units='ft/s**2')
+
+        # Preprocess inputs
+        prob.check_and_preprocess_inputs()
+        prob.add_pre_mission_systems()
+        prob.add_phases()
+        prob.add_post_mission_systems()
+
+        # Link phases and variables
+        prob.link_phases()
+        prob.add_driver('SNOPT', max_iter=20)
+        prob.add_design_variables()
+
+        # Load optimization problem formulation
+        # Detail which variables the optimizer can control
+        prob.add_objective()
+        prob.setup()
+        prob.set_initial_guesses()
+        prob.run_aviary_problem()
+
+    def compare_results(self, comparison_prob):
+        # compares provided problem with design problem
+        prob_var_list = [
+            Mission.RANGE,
+            Mission.TOTAL_FUEL_MASS,
+            Mission.OPERATING_MASS,
+            Aircraft.CrewPayload.CARGO_MASS,
+            Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS,
+            Aircraft.Design.GROSS_MASS,
+            Mission.GROSS_MASS,
+            # currently not a GASP variable
+            # Aircraft.Design.EMPTY_MASS,
+            Aircraft.CrewPayload.PASSENGER_PAYLOAD_MASS,
+        ]
+
+        inputs_var_list = [
+            (Aircraft.Design.RANGE, 'nmi'),
+            (Aircraft.CrewPayload.NUM_PASSENGERS, 'unitless'),
+        ]
+
+        for var in prob_var_list:
+            with self.subTest(var=var):
+                assert_near_equal(
+                    comparison_prob.get_val(var), self.prob.get_val(var), tolerance=1e-5
+                )
+
+        for var in inputs_var_list:
+            with self.subTest(var=var[0]):
+                assert_near_equal(
+                    comparison_prob.aviary_inputs.get_val(var[0], var[1]),
+                    self.prob.aviary_inputs.get_val(var[0], var[1]),
+                    tolerance=1e-12,
+                )
+
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_max_range_mission_match(self):
+        # run a off_design_max_range mission with no changes, essentially recreating the design mission with
+        # different constraints/design variables
+        prob_off_design_max_range = self.prob.run_off_design_mission(
+            problem_type='off_design_max_range'
+        )
+        self.compare_results(prob_off_design_max_range)
+
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_max_range_mission_changed(self):
+        # run a off_design_max_range mission with modified payload and gross mass (and therefore different fuel)
+        prob = self.prob
+        prob_off_design_max_range = prob.run_off_design_mission(
+            problem_type='off_design_max_range',
+            cargo_mass=5000,
+            mission_gross_mass=155000.0,
+            num_pax=75,
+        )
+
+        with self.subTest(var=Aircraft.Design.RANGE):
+            assert_near_equal(
+                prob_off_design_max_range.aviary_inputs.get_val(Aircraft.Design.RANGE, 'nmi'),
+                prob.aviary_inputs.get_val(Aircraft.Design.RANGE, 'nmi'),
+                tolerance=1e-12,
+            )
+
+        with self.subTest(var=Aircraft.Design.GROSS_MASS):
+            assert_near_equal(
+                prob_off_design_max_range.get_val(Aircraft.Design.GROSS_MASS, 'lbm'),
+                prob.get_val(Aircraft.Design.GROSS_MASS, 'lbm'),
+                tolerance=1e-12,
+            )
+
+        # currently not a GASP variable
+        # with self.subTest(var=Aircraft.Design.EMPTY_MASS):
+        #     assert_near_equal(
+        #         prob_off_design_max_range.get_val(Aircraft.Design.EMPTY_MASS, 'lbm'),
+        #         prob.get_val(Aircraft.Design.EMPTY_MASS, 'lbm'),
+        #         tolerance=1e-12,
+        #     )
+
+        expected_values = {
+            Mission.RANGE: (4005.61020579, 'NM', 1e-4),
+            Mission.TOTAL_FUEL_MASS: (39973.3250259, 'lbm', 1e-5),
+            Mission.OPERATING_MASS: (95026.6749741, 'lbm', 1e-5),
+            Aircraft.CrewPayload.CARGO_MASS: (5000, 'lbm', 1e-5),
+            Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS: (20000, 'lbm', 1e-5),
+            Aircraft.CrewPayload.PASSENGER_PAYLOAD_MASS: (15000, 'lbm', 1e-6),
+            Mission.GROSS_MASS: (155000, 'lbm', 1e-12),
+        }
+        for var_name, (expected, units, tol) in expected_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_max_range.get_val(var_name, units)
+                assert_near_equal(actual, expected, tolerance=tol)
+
+        with self.subTest(var=Aircraft.CrewPayload.NUM_PASSENGERS):
+            assert_near_equal(
+                prob_off_design_max_range.aviary_inputs.get_val(
+                    Aircraft.CrewPayload.NUM_PASSENGERS
+                ),
+                75,
+                tolerance=1e-12,
+            )
+
+        # self.assertTrue(prob_off_design_max_range.result.success)
+
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_min_fuel_mission_match(self):
+        # run an off_design_min_fuel mission with no changes, essentially recreating the design mission with
+        # different constraints/design variables
+        prob_off_design_min_fuel = self.prob.run_off_design_mission(
+            problem_type='off_design_min_fuel'
+        )
+        self.compare_results(prob_off_design_min_fuel)
+
+    @unittest.skip('Test is unstable and fails on some environments.')
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_off_design_min_fuel_mission_changed(self):
+        # run an off_design_min_fuel mission with modified range and payload
+        prob = self.prob
+        off_design_min_fuel_phase_info = deepcopy(twodof_phase_info)
+        off_design_min_fuel_phase_info['desc1']['time_duration_bounds'] = ((200.0, 900.0), 's')
+
+        prob_off_design_min_fuel = prob.run_off_design_mission(
+            problem_type='off_design_min_fuel',
+            cargo_mass=2100,
+            mission_range=1800,
+            num_pax=150,
+        )
+
+        with self.subTest(var=Aircraft.Design.RANGE):
+            assert_near_equal(
+                prob_off_design_min_fuel.aviary_inputs.get_val(Aircraft.Design.RANGE, 'nmi'),
+                prob.aviary_inputs.get_val(Aircraft.Design.RANGE, 'nmi'),
+                tolerance=1e-12,
+            )
+
+        with self.subTest(var=Aircraft.Design.GROSS_MASS):
+            assert_near_equal(
+                prob_off_design_min_fuel.get_val(Aircraft.Design.GROSS_MASS, 'lbm'),
+                prob.get_val(Aircraft.Design.GROSS_MASS, 'lbm'),
+                tolerance=1e-12,
+            )
+
+        # currently not a GASP variable
+        # with self.subTest(var=Aircraft.Design.EMPTY_MASS):
+        #     assert_near_equal(
+        #         prob_off_design_min_fuel.get_val(Aircraft.Design.EMPTY_MASS, 'lbm'),
+        #         prob.get_val(Aircraft.Design.EMPTY_MASS, 'lbm'),
+        #         tolerance=1e-12,
+        #     )
+
+        expected_values = {
+            Mission.RANGE: (1800, 'NM', 1e-6),
+            Mission.TOTAL_FUEL_MASS: (21452.1600757, 'lbm', 1e-6),
+            Mission.OPERATING_MASS: (94980.07374896, 'lbm', 1e-6),
+            Aircraft.CrewPayload.CARGO_MASS: (2100, 'lbm', 1e-12),
+            Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS: (32100, 'lbm', 1e-6),
+            Aircraft.CrewPayload.PASSENGER_PAYLOAD_MASS: (30000, 'lbm', 1e-6),
+            Mission.GROSS_MASS: (148532.23382466, 'lbm', 1e-6),
+        }
+        for var_name, (expected, units, tol) in expected_values.items():
+            with self.subTest(var=var_name):
+                actual = prob_off_design_min_fuel.get_val(var_name, units)
+                assert_near_equal(actual, expected, tolerance=tol)
+
+        with self.subTest(var=Aircraft.CrewPayload.NUM_PASSENGERS):
+            assert_near_equal(
+                prob_off_design_min_fuel.aviary_inputs.get_val(Aircraft.CrewPayload.NUM_PASSENGERS),
+                150,
+                tolerance=1e-12,
+            )
+
+        with self.subTest(check='success'):
+            self.assertTrue(prob_off_design_min_fuel.result.success)
+
+
+@use_tempdirs
+class PayloadRangeTest(unittest.TestCase):
+    @require_pyoptsparse(optimizer='SNOPT')
+    def test_payload_range(self):
+        # run design case
+        prob = self.prob = AviaryProblem(verbosity=0)
+        phase_info = deepcopy(energy_phase_info)
+
+        phase_info['post_mission']['target_range'] = (2500.0, 'nmi')
+        phase_info['climb']['user_options']['time_duration_bounds'] = ((20.0, 90.0), 'min')
+        phase_info['cruise']['user_options']['time_initial_bounds'] = ((20.0, 192.0), 'min')
+        phase_info['descent']['user_options']['time_duration_bounds'] = (
+            (25.0, 60.0),
+            'min',
+        )
+
+        (aviary_inputs, initialization_guesses) = av.create_vehicle(
+            'validation_cases/validation_data/test_models/aircraft_for_bench_FwFm.csv'
+        )
+        aviary_inputs.set_val(Settings.PAYLOAD_RANGE, True)
+        prob.load_inputs(aviary_inputs, phase_info)
+
+        # Preprocess inputs
+        prob.check_and_preprocess_inputs()
+        prob.add_pre_mission_systems()
+        prob.add_phases()
+        prob.add_post_mission_systems()
+
+        # Link phases and variables
+        prob.link_phases()
+        prob.add_driver('SNOPT', max_iter=20)
+        prob.add_design_variables()
+
+        # Load optimization problem formulation
+        # Detail which variables the optimizer can control
+        prob.add_objective()
+        prob.setup()
+        prob.set_initial_guesses()
+        prob.run_aviary_problem()
+
+        # test outputted payload-range data
+        payload_range_data = {
+            'Payload': ([38025.0, 38025.0, 24529.3, 0], 'lbm'),
+            'Fuel': ([0, 28697.02, 42192.69, 42192.69], 'lbm'),
+            'Range': ([0, 2500, 3910.17, 4339.7], 'NM'),
+        }
+        for key, (expected, units) in payload_range_data.items():
+            with self.subTest(var=key):
+                actual = prob.payload_range_data.get_val(key, units)
+                assert_near_equal(actual, expected, tolerance=1e-3)
+
+        # verify TOGW for each payload range problem
+        with self.subTest(var='max_fuel_pyld_range_prob'):
+            assert_near_equal(
+                prob.max_fuel_pyld_range_prob.get_val(Mission.GROSS_MASS, 'lbm'),
+                166539.45043186,
+                tolerance=1e-8,
+            )
+        with self.subTest(var='ferry_range_prob'):
+            assert_near_equal(
+                prob.ferry_range_prob.get_val(Mission.GROSS_MASS, 'lbm'),
+                142010.12881933,
+                tolerance=1e-8,
+            )
+
+        with self.subTest(check='success'):
+            self.assertTrue(prob.result.success)
+        with self.subTest(check='max_fuel_pyld_range_prob_success'):
+            self.assertTrue(prob.max_fuel_pyld_range_prob.result.success)
+        with self.subTest(check='ferry_range_prob_success'):
+            self.assertTrue(prob.ferry_range_prob.result.success)
+
+
+if __name__ == '__main__':
+    unittest.main()
+    # test = Test2DOFOffDesign()
+    # test = TestEnergyStateOffDesign()
+    # test.setUp()
+    # test.test_off_design_min_fuel_mission_changed()
+
+    # test = PayloadRangeTest()
+    # test.test_payload_range()

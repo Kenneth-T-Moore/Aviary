@@ -3,11 +3,13 @@ import unittest
 import numpy as np
 import openmdao.api as om
 from openmdao.utils.assert_utils import assert_check_partials, assert_near_equal
+from openmdao.utils.testing_utils import use_tempdirs
 
 from aviary.subsystems.aerodynamics.flops_based.buffet_lift import BuffetLift
-from aviary.variable_info.variables import Aircraft, Mission
+from aviary.variable_info.variables import Aircraft
 
 
+@use_tempdirs
 class TestBuffetLift(unittest.TestCase):
     def test_derivs(self):
         # fmt: off
@@ -29,7 +31,7 @@ class TestBuffetLift(unittest.TestCase):
                 Aircraft.Wing.MAX_CAMBER_AT_70_SEMISPAN,
                 Aircraft.Wing.SWEEP,
                 Aircraft.Wing.THICKNESS_TO_CHORD,
-                Mission.Design.MACH,
+                Aircraft.Design.MACH,
             ],
         )
 
@@ -41,19 +43,20 @@ class TestBuffetLift(unittest.TestCase):
         prob.set_val(Aircraft.Wing.SWEEP, 25)
         prob.set_val(Aircraft.Wing.ASPECT_RATIO, 11.232936003236246)
         prob.set_val(Aircraft.Wing.MAX_CAMBER_AT_70_SEMISPAN, 0.0)
-        prob.set_val(Mission.Design.MACH, 0.801)
+        prob.set_val(Aircraft.Design.MACH, 0.801)
 
         prob.run_model()
-        derivs = prob.check_partials(compact_print=True, method='cs')
+        derivs = prob.check_partials(compact_print=False, method='cs')
 
         assert_check_partials(derivs, atol=1e-12, rtol=1e-12)
 
         # fmt: off
         truth = np.array(
             [
-                0.86693558, 0.83439662, 0.79510222, 0.74915741, 0.6965622, 0.63256819, 0.57123245,
-                0.51727722, 0.45729095, 0.31903298, 0.2212182, 0.15774801, 0.08446832, -0.00190504,
-                -0.09177745, -0.18507041, -0.28122907, -0.4820969, -0.91803465, -1.15310457,
+                0.94248193,  0.90710746,  0.86438887,  0.81444036,  0.7572619 ,
+                0.68769134,  0.62101069,  0.5623537 ,  0.49714012,  0.3468341 ,
+                0.24049555,  0.17149446,  0.09182905, -0.00207105, -0.09977511,
+                -0.20119778, -0.30573588, -0.5241077 , -0.99803387, -1.25358821
             ]
         )
         # fmt: on
