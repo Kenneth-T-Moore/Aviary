@@ -35,9 +35,9 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/version_switcher.css?v=516df71e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3683e473" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/version_switcher.css?v=516df71e" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -56,7 +56,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -510,37 +510,36 @@
 <div class="viewcode-block" id="StaticGroup">
 <a class="viewcode-back" href="../../../_srcdocs/packages/core/static_group.html#aviary.core.static_group.StaticGroup">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">StaticGroup</span><span class="p">(</span><span class="n">om</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Aviary top-level group that is not a dynamic mission.</span>
+<span class="w">    </span><span class="sd">"""Aviary top-level group that is not a dynamic mission.</span>
 
 <span class="sd">    This class is used for top pre_mission and post_mission groups.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="StaticGroup.setup">
 <a class="viewcode-back" href="../../../_srcdocs/packages/core/static_group.html#aviary.core.static_group.StaticGroup.setup">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;auto_order&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">'auto_order'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span></div>
 
 
 <div class="viewcode-block" id="StaticGroup.configure">
 <a class="viewcode-back" href="../../../_srcdocs/packages/core/static_group.html#aviary.core.static_group.StaticGroup.configure">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Configure this group for pre or post mission.</span>
 <span class="sd">        Promote aircraft and mission variables.</span>
 <span class="sd">        Override output aviary variables.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">external_outputs</span> <span class="o">=</span> <span class="n">promote_aircraft_and_mission_vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;core_subsystems&#39;</span><span class="p">):</span>
-            <span class="c1"># TODO Post mission doesn&#39;t support core subsystems yet.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'core_subsystems'</span><span class="p">):</span>
+            <span class="c1"># TODO Post mission doesn't support core subsystems yet.</span>
             <span class="k">return</span>
 
         <span class="n">core_subs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">core_subsystems</span>
         <span class="n">override_aviary_vars</span><span class="p">(</span>
             <span class="n">core_subs</span><span class="p">,</span>
-            <span class="n">core_subs</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">&#39;aviary_options&#39;</span><span class="p">],</span>
+            <span class="n">core_subs</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s1">'aviary_options'</span><span class="p">],</span>
             <span class="n">external_overrides</span><span class="o">=</span><span class="n">external_outputs</span><span class="p">,</span>
-            <span class="n">code_origin_overrides</span><span class="o">=</span><span class="n">core_subs</span><span class="o">.</span><span class="n">code_origin_overrides</span><span class="p">,</span>
         <span class="p">)</span></div>
 </div>
 

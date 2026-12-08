@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/version_switcher.css?v=516df71e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3683e473" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/version_switcher.css?v=516df71e" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -57,7 +57,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -584,25 +584,49 @@ Returns (y, dy_dx).</p>
 <dl class="py function">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">d_smooth_max</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#d_smooth_max"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Derivative of function smooth_min(x)</p>
-<p>Parameters:
-x (float or array-like): First value.
-b (float or array-like): Second value.
-mu (float): The smoothing factor. Higher values make it closer to the true minimum. Try between 75 and 275.</p>
-<p>Returns:
-float or array-like: The smooth approximation of derivative of min(x, b).</p>
+<dd><p>Derivative of function smooth_min(x).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>array-like</strong><strong>)</strong> (<em>b</em><em> (</em><em>float or</em>)</p></li>
+<li><p><strong>array-like</strong><strong>)</strong></p></li>
+<li><p><strong>(</strong><strong>float</strong><strong>)</strong> (<em>mu</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>float or array-like</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The smooth approximation of derivative of min(x, b).</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">d_smooth_min</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#d_smooth_min"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Derivative of function smooth_min(x)</p>
-<p>Parameters:
-x (float or array-like): First value.
-b (float or array-like): Second value.
-mu (float): The smoothing factor. Higher values make it closer to the true minimum. Try between 75 and 275.</p>
-<p>Returns:
-float or array-like: The smooth approximation of derivative of min(x, b).</p>
+<dd><p>Derivative of function smooth_min(x).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>array-like</strong><strong>)</strong> (<em>b</em><em> (</em><em>float or</em>)</p></li>
+<li><p><strong>array-like</strong><strong>)</strong></p></li>
+<li><p><strong>(</strong><strong>float</strong><strong>)</strong> (<em>mu</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>float or array-like</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The smooth approximation of derivative of min(x, b).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">deg2rad</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#deg2rad"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Complex step safe deg2rad.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -615,6 +639,35 @@ float or array-like: The smooth approximation of derivative of min(x, b).</p>
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">dydx_sin_int4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#dydx_sin_int4"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Define the derivative (dy/dx) of sin_int4, at x = val.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">rad2deg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#rad2deg"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Complex step safe rad2deg.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">round_it</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sig</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#round_it"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Round a float to a specified significance.
+If the number is equal to zero, “0” will be returned, regardless of the number of significant digits specified
+If the number is NaN, directly returns it (stays NaN).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>str</em><em> or </em><em>float</em>) – the float that needs to be rounded.</p></li>
+<li><p><strong>sig</strong> (<em>int</em>) – the number of significant digits to include (If this is unspecified, the number will be rounded to two decimal places).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>The rounded number, or provided string if not convertible to float, or original</em></p></li>
+<li><p><em>number if it is NaN</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
@@ -661,24 +714,42 @@ differentialbe function.</p>
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">smooth_max</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#smooth_max"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Smooth approximation of the min function using the log-sum-exp trick.</p>
-<p>Parameters:
-x (float or array-like): First value.
-b (float or array-like): Second value.
-mu (float): The smoothing factor. Higher values make it closer to the true maximum. Try between 75 and 275.</p>
-<p>Returns:
-float or array-like: The smooth approximation of max(x, b).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>array-like</strong><strong>)</strong> (<em>b</em><em> (</em><em>float or</em>)</p></li>
+<li><p><strong>array-like</strong><strong>)</strong></p></li>
+<li><p><strong>(</strong><strong>float</strong><strong>)</strong> (<em>mu</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>float or array-like</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The smooth approximation of max(x, b).</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">aviary.utils.math_utils.</span></span><span class="sig-name descname"><span class="pre">smooth_min</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/aviary/utils/math_utils.html#smooth_min"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>Smooth approximation of the min function using the log-sum-exp trick.</p>
-<p>Parameters:
-x (float or array-like): First value.
-b (float or array-like): Second value.
-mu (float): The smoothing factor. Higher values make it closer to the true minimum. Try between 75 and 275.</p>
-<p>Returns:
-float or array-like: The smooth approximation of min(x, b).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>array-like</strong><strong>)</strong> (<em>b</em><em> (</em><em>float or</em>)</p></li>
+<li><p><strong>array-like</strong><strong>)</strong></p></li>
+<li><p><strong>(</strong><strong>float</strong><strong>)</strong> (<em>mu</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>float or array-like</strong></p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The smooth approximation of min(x, b).</p>
+</dd>
+</dl>
 </dd></dl>
 
 </div></blockquote>

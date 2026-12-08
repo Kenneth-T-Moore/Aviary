@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/version_switcher.css?v=516df71e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3683e473" />
+    <link rel="stylesheet" type="text/css" href="../_static/version_switcher.css?v=516df71e" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -57,7 +57,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -611,7 +611,7 @@
 <p>The multi-mission example demonstrates the capability to optimize a single aircraft design considering two missions that the aircraft will perform. For a background on this example see <a class="reference internal" href="#"><span class="std std-doc">Multi-Mission Overview</span></a>. It is expected that the users is familiar with the <code class="docutils literal notranslate"><span class="pre">AviaryProblem</span></code> and it’s methods before exploring this content.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="sd">&quot;&quot;&quot;</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
 <span class="sd">Authors: Eliot Aretskin-Hariton, Kenneth Moore, Jatin Soni</span>
 <span class="sd">Multi Mission Optimization Example using Aviary.</span>
 
@@ -621,7 +621,7 @@
 <span class="sd">those sub-groups (prob.model.mission1 and prob.model.mission2) up to prob.model so</span>
 <span class="sd">the optimizer can control them both with a single value. The fuel_burn results from each</span>
 <span class="sd">of the mission1 and mission2 are summed and weighted to create the objective function.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">copy</span>
 
@@ -636,22 +636,22 @@
 <span class="n">phase_info_mission2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">phase_info</span><span class="p">)</span>
 
 <span class="c1"># get large single aisle values</span>
-<span class="n">aviary_inputs_mission1</span> <span class="o">=</span> <span class="n">get_flops_inputs</span><span class="p">(</span><span class="s1">&#39;LargeSingleAisle2FLOPS&#39;</span><span class="p">)</span>
-<span class="c1"># loading a CSV - a new &#39; create vehicle function&#39;</span>
+<span class="n">aviary_inputs_mission1</span> <span class="o">=</span> <span class="n">get_flops_inputs</span><span class="p">(</span><span class="s1">'LargeSingleAisle2FLOPS'</span><span class="p">)</span>
+<span class="c1"># loading a CSV - a new ' create vehicle function'</span>
 
 <span class="n">aviary_inputs_mission2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">aviary_inputs_mission1</span><span class="p">)</span>
 
-<span class="c1"># Due to current limitations in Aviary&#39;s ability to detect user input vs. default values,</span>
+<span class="c1"># Due to current limitations in Aviary's ability to detect user input vs. default values,</span>
 <span class="c1"># the only way to set an aircraft to zero passengers is by setting</span>
 <span class="c1"># TOTAL_PAYLOAD_MASS = X CARGO_MASS + 0 PASSENGER_PAYLOAD_MASS.</span>
 <span class="c1"># This zeros out passenger and baggage mass.</span>
 <span class="c1"># Due to issue #610, setting PASSENGER_PAYLOAD_MASS = 0 will not work yet.</span>
-<span class="c1"># aviary_inputs_deadhead.set_val(Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS, 4077, &#39;lbm&#39;)</span>
+<span class="c1"># aviary_inputs_deadhead.set_val(Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS, 4077, 'lbm')</span>
 
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_PASSENGERS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_ECONOMY_CLASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_BUSINESS_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_FIRST_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_PASSENGERS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_ECONOMY_CLASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_BUSINESS_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_FIRST_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
 
 <span class="c1"># merged_meta_data = av.merge_hierarchies(meta_data1, meta_data2)</span>
 <span class="c1"># merge all metata data hierarchies here</span>
@@ -660,13 +660,15 @@
 <span class="c1"># set constraints in the background. Currently works with every objective type except Range.</span>
 <span class="c1"># can accept meta_data = merged_meta_data</span>
 
-<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission1</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission1</span><span class="p">)</span>
-<span class="c1"># This method calls load_inputs(), check_and_preprocess_inputs(), and combines meta data.</span>
-<span class="c1"># This can only accept an AviaryValues, .csv are not accepted. You can pass problem_configurator</span>
-<span class="c1"># as an input.</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission1</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission1</span><span class="p">)</span>
+<span class="c1"># This method calls load_inputs().</span>
+<span class="c1"># You can pass problem_configurator as an input.</span>
 
-<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">&#39;mission2&#39;</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission2</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission2</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">'mission2'</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission2</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission2</span><span class="p">)</span>
 <span class="c1"># Load aircraft in second configuration for same mission</span>
+
+<span class="c1"># Check and run pre-processors.</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">check_and_preprocess_inputs</span><span class="p">()</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">build_model</span><span class="p">()</span>
 <span class="c1"># combines four basic commands</span>
@@ -676,11 +678,11 @@
 <span class="c1"># prob.link_phases()</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">promote_inputs</span><span class="p">(</span>
-    <span class="p">[</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="s1">&#39;mission2&#39;</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="s1">'mission2'</span><span class="p">],</span>
     <span class="p">[</span>
-        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">&#39;Aircraft1:GROSS_MASS&#39;</span><span class="p">),</span>
-        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">RANGE</span><span class="p">,</span> <span class="s1">&#39;Aircraft1:RANGE&#39;</span><span class="p">),</span>
-        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Wing</span><span class="o">.</span><span class="n">SWEEP</span><span class="p">,</span> <span class="s1">&#39;Aircraft1:SWEEP&#39;</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">'Aircraft1:GROSS_MASS'</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">RANGE</span><span class="p">,</span> <span class="s1">'Aircraft1:RANGE'</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Wing</span><span class="o">.</span><span class="n">SWEEP</span><span class="p">,</span> <span class="s1">'Aircraft1:SWEEP'</span><span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
 <span class="c1"># Links key design variables to ensure both aircraft are modelled the same:</span>
@@ -688,34 +690,34 @@
 <span class="c1"># Design range sizing things like the avionics system</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">add_design_var_default</span><span class="p">(</span>
-    <span class="s1">&#39;Aircraft1:GROSS_MASS&#39;</span><span class="p">,</span>
+    <span class="s1">'Aircraft1:GROSS_MASS'</span><span class="p">,</span>
     <span class="n">lower</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
     <span class="n">upper</span><span class="o">=</span><span class="mf">900e3</span><span class="p">,</span>
-    <span class="n">units</span><span class="o">=</span><span class="s1">&#39;lbm&#39;</span><span class="p">,</span>
+    <span class="n">units</span><span class="o">=</span><span class="s1">'lbm'</span><span class="p">,</span>
     <span class="n">default_val</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">add_design_var_default</span><span class="p">(</span>
-    <span class="s1">&#39;Aircraft1:SWEEP&#39;</span><span class="p">,</span>
+    <span class="s1">'Aircraft1:SWEEP'</span><span class="p">,</span>
     <span class="n">lower</span><span class="o">=</span><span class="mf">23.0</span><span class="p">,</span>
     <span class="n">upper</span><span class="o">=</span><span class="mf">27.0</span><span class="p">,</span>
-    <span class="n">units</span><span class="o">=</span><span class="s1">&#39;deg&#39;</span><span class="p">,</span>
+    <span class="n">units</span><span class="o">=</span><span class="s1">'deg'</span><span class="p">,</span>
     <span class="n">default_val</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="c1"># This both adds the design variable AND sets the default value. This value can be over-written after-setup using set_val.</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">add_composite_objective</span><span class="p">(</span>
-    <span class="p">(</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;mission2&#39;</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'mission2'</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
     <span class="n">ref</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="c1"># Adds an objective where mission 1 is flown 2x more times than mission2</span>
 <span class="c1"># Alternative way that users could specify the same objective:</span>
-<span class="c1"># prob.add_composite_objective_adv(missions=[&#39;mission1&#39;, &#39;mission2&#39;], mission_weights=[2,1], outputs=[Mission.FUEL_MASS],  ref=1)</span>
+<span class="c1"># prob.add_composite_objective_adv(missions=['mission1', 'mission2'], mission_weights=[2,1], outputs=[Mission.FUEL_MASS],  ref=1)</span>
 <span class="c1"># TODO: MULTI_MISSION cannot handle RANGE objectives correctly at the moment.</span>
 
 <span class="c1"># optimizer and iteration limit are optional provided here</span>
 <span class="c1"># Note: IPOPT needs more iters than SNOPT.</span>
-<span class="n">prob</span><span class="o">.</span><span class="n">add_driver</span><span class="p">(</span><span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">add_driver</span><span class="p">(</span><span class="s1">'IPOPT'</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">add_design_variables</span><span class="p">()</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
@@ -725,45 +727,45 @@
 
 <span class="c1"># set_val on OpenMDAO design variables can be placed here and will over-write all other defaults</span>
 
-<span class="n">prob</span><span class="o">.</span><span class="n">set_design_range</span><span class="p">((</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="s1">&#39;mission2&#39;</span><span class="p">),</span> <span class="nb">range</span><span class="o">=</span><span class="s1">&#39;Aircraft1:RANGE&#39;</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">set_design_range</span><span class="p">((</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="s1">'mission2'</span><span class="p">),</span> <span class="nb">range</span><span class="o">=</span><span class="s1">'Aircraft1:RANGE'</span><span class="p">)</span>
 <span class="c1"># Determines the maximum design_range from both missions and sets that as the design range for both missions</span>
 <span class="c1"># to ensure that the avionics system is designed similarly for both aircraft</span>
 
-<span class="c1"># TODO: how to handle &quot;aircraft that the user says are the same but are not the same i.e. wing design is different&quot;</span>
+<span class="c1"># TODO: how to handle "aircraft that the user says are the same but are not the same i.e. wing design is different"</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">run_aviary_problem</span><span class="p">()</span>
 
-<span class="n">objective</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;composite_objective&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">objective</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">'composite_objective'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
 <span class="n">printoutputs</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">EMPTY_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">MAIN_GEAR_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">NOSE_GEAR_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">LANDING_TO_TAKEOFF_MASS_RATIO</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Avionics</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Furnishings</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_SERVICE_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_MASS_TOTAL</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">CARGO_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">TOTAL_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">EMPTY_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">MAIN_GEAR_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">NOSE_GEAR_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">LANDING_TO_TAKEOFF_MASS_RATIO</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Avionics</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Furnishings</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_SERVICE_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_MASS_TOTAL</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">CARGO_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">TOTAL_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
 <span class="p">]</span>
 
 <span class="k">for</span> <span class="n">var</span><span class="p">,</span> <span class="n">units</span> <span class="ow">in</span> <span class="n">printoutputs</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">mission</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="s1">&#39;mission2&#39;</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">mission</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="s1">'mission2'</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">value</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s1">), </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s1">), </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> was unavailable. Perhapse it has been promoted to the problem level?&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> was unavailable. Perhapse it has been promoted to the problem level?'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' '</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Objective Value (unitless): &#39;</span><span class="p">,</span> <span class="n">objective</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Aircraft1:GROSS_MASS (lbm)&#39;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;Aircraft1:GROSS_MASS&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;lbm&#39;</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Aircraft1:SWEEP (deg)&#39;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;Aircraft1:SWEEP&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;deg&#39;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Objective Value (unitless): '</span><span class="p">,</span> <span class="n">objective</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Aircraft1:GROSS_MASS (lbm)'</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">'Aircraft1:GROSS_MASS'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'lbm'</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Aircraft1:SWEEP (deg)'</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">'Aircraft1:SWEEP'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'deg'</span><span class="p">))</span>
 
 <span class="c1"># If you notice differences in Aircraft.Design.EMPTY_MASS, your aircraft are not</span>
 <span class="c1"># mirroring eachother and there is some difference in configuration between the two aircraft.</span>
@@ -776,60 +778,80 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total number of variables............................:      192
-                     variables with only lower bounds:      182
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Warning: Design range 2960.0 differs from target_range 1906.0 (NM).
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The following variables have been overridden by the aircraft definition:
+  'aircraft:design:landing_to_takeoff_mass_ratio  0.84  unitless
+  'aircraft:engine:mass  [8071.35]  lbm
+  'aircraft:fuel:auxiliary_fuel_mass_capacity  0.0  lbm
+  'aircraft:fuel:max_capacity_mass  46063.0  lbm
+  'aircraft:fuselage:passenger_compartment_length  98.5  ft
+  'aircraft:fuselage:planform_area  1538.1675  ft**2
+  'aircraft:fuselage:wetted_area  4142.317  ft**2
+  'aircraft:horizontal_tail:wetted_area  707.706  ft**2
+  'aircraft:landing_gear:main_gear_oleo_length  84.0  inch
+  'aircraft:landing_gear:nose_gear_oleo_length  58.8  inch
+  'aircraft:vertical_tail:wetted_area  589.35  ft**2
+  'aircraft:wing:aspect_ratio  9.45  unitless
+  'aircraft:wing:mass  15288.0  lbm
+  'aircraft:wing:wetted_area  2423.02  ft**2
+  'mission:takeoff:lift_over_drag  17.35  unitless
+
+
+The following variables have been overridden by the aircraft definition:
+  'aircraft:design:landing_to_takeoff_mass_ratio  0.84  unitless
+  'aircraft:engine:mass  [8071.35]  lbm
+  'aircraft:fuel:auxiliary_fuel_mass_capacity  0.0  lbm
+  'aircraft:fuel:max_capacity_mass  46063.0  lbm
+  'aircraft:fuselage:passenger_compartment_length  98.5  ft
+  'aircraft:fuselage:planform_area  1538.1675  ft**2
+  'aircraft:fuselage:wetted_area  4142.317  ft**2
+  'aircraft:horizontal_tail:wetted_area  707.706  ft**2
+  'aircraft:landing_gear:main_gear_oleo_length  84.0  inch
+  'aircraft:landing_gear:nose_gear_oleo_length  58.8  inch
+  'aircraft:vertical_tail:wetted_area  589.35  ft**2
+  'aircraft:wing:aspect_ratio  9.45  unitless
+  'aircraft:wing:mass  15288.0  lbm
+  'aircraft:wing:wetted_area  2423.02  ft**2
+  'mission:takeoff:lift_over_drag  17.35  unitless
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total number of variables............................:      282
+                     variables with only lower bounds:      272
                 variables with lower and upper bounds:       10
                      variables with only upper bounds:        0
-Total number of equality constraints.................:      186
+Total number of equality constraints.................:      276
 Total number of inequality constraints...............:      124
         inequality constraints with only lower bounds:        4
    inequality constraints with lower and upper bounds:      120
         inequality constraints with only upper bounds:        0
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of Iterations....: 44
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of Iterations....: 45
 
                                    (scaled)                 (unscaled)
-Objective...............:   2.1871834676333929e+01    2.5517140455722914e+04
-Dual infeasibility......:   1.1100871135274447e-09    1.2951016324486853e-06
-Constraint violation....:   2.4130335036688678e-10    2.4130335036688678e-10
-Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
-Complementarity.........:   3.1624119734234788e-08    3.6894806356607248e-05
-Overall NLP error.......:   3.1624119734234788e-08    3.6894806356607248e-05
+Objective...............:   1.7361570208899712e+02    2.5517140288904051e+04
+Dual infeasibility......:   8.2072768837993758e-10    1.2062632187867086e-07
+Constraint violation....:   1.0521978771079458e-11    1.0521978771079458e-11
+Variable bound violation:   2.1964623897474667e-08    2.1964623897474667e-08
+Complementarity.........:   6.1853509164824179e-08    9.0909097030334627e-06
+Overall NLP error.......:   6.1853509164824179e-08    9.0909097030334627e-06
 
 
-Number of objective function evaluations             = 107
+Number of objective function evaluations             = 85
 Number of objective gradient evaluations             = 38
-Number of equality constraint evaluations            = 107
-Number of inequality constraint evaluations          = 107
-Number of equality constraint Jacobian evaluations   = 48
-Number of inequality constraint Jacobian evaluations = 48
+Number of equality constraint evaluations            = 85
+Number of inequality constraint evaluations          = 85
+Number of equality constraint Jacobian evaluations   = 50
+Number of inequality constraint Jacobian evaluations = 50
 Number of Lagrangian Hessian evaluations             = 0
-Total seconds in IPOPT                               = 35.707
+Total seconds in IPOPT                               = 18.806
 
 EXIT: Optimal Solution Found.
-
-
-Optimization Problem -- Optimization using pyOpt_sparse
-================================================================================
-    Objective Function: _objfunc
-
-
-   Objectives
-      Index  Name                           Value
-          0  composite_objective     2.551714E+04
-
-   Variables (c - continuous, i - integer, d - discrete)
-      Index  Name                                       Type      Lower Bound            Value      Upper Bound     Status
-          1  Aircraft1:SWEEP_0                             c     2.300000E+01     2.300000E+01     2.700000E+01          l
-          3  mission1.traj.climb.t_duration_0              c     5.000000E-01     5.000000E-01     1.500000E+00          l
-         66  mission1.traj.descent.t_duration_0            c     5.000000E-01     5.000000E-01     1.500000E+00          l
-         98  mission2.traj.climb.t_duration_0              c     5.000000E-01     5.000000E-01     1.500000E+00          l
-        161  mission2.traj.descent.t_duration_0            c     5.000000E-01     5.000001E-01     1.500000E+00          l
-
-   Constraints (i - inequality, e - equality)
-      Index  Name                                                          Type          Lower           Value           Upper    Status  Lagrange Multiplier (N/A)
-        186  mission1.gross_mass_resid                                        i   0.000000E+00    1.122580E-07    1.000000E+20         l    9.00000E+100
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Aviary run successful.
 </pre></div>
 </div>
 <div class="output text_html">
@@ -841,17 +863,17 @@ Optimization Problem -- Optimization using pyOpt_sparse
             allowfullscreen
             
         ></iframe>
-        </div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mission1.aircraft:design:gross_mass (lbm), [157259.59819579]
-mission2.aircraft:design:gross_mass (lbm), [157259.59819579]
+        </div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mission1.aircraft:design:gross_mass (lbm), [157259.59382963]
+mission2.aircraft:design:gross_mass (lbm), [157259.59382963]
  
-mission1.aircraft:design:empty_mass (lbm), [87407.23932519]
-mission2.aircraft:design:empty_mass (lbm), [87407.23932519]
+mission1.aircraft:design:empty_mass (lbm), [87407.23912309]
+mission2.aircraft:design:empty_mass (lbm), [87407.23912309]
  
-mission1.aircraft:landing_gear:main_gear_mass (lbm), [5760.73078779]
-mission2.aircraft:landing_gear:main_gear_mass (lbm), [5760.73078779]
+mission1.aircraft:landing_gear:main_gear_mass (lbm), [5760.73063584]
+mission2.aircraft:landing_gear:main_gear_mass (lbm), [5760.73063584]
  
-mission1.aircraft:landing_gear:nose_gear_mass (lbm), [746.57614256]
-mission2.aircraft:landing_gear:nose_gear_mass (lbm), [746.57614256]
+mission1.aircraft:landing_gear:nose_gear_mass (lbm), [746.57612867]
+mission2.aircraft:landing_gear:nose_gear_mass (lbm), [746.57612867]
  
 mission1.aircraft:design:landing_to_takeoff_mass_ratio (unitless), [0.84]
 mission2.aircraft:design:landing_to_takeoff_mass_ratio (unitless), [0.84]
@@ -865,11 +887,11 @@ mission2.aircraft:furnishings:mass (lbm), [14690.33988]
 mission1.aircraft:crew_and_payload:passenger_service_mass (lbm), [2524.47559296]
 mission2.aircraft:crew_and_payload:passenger_service_mass (lbm), [2524.47559296]
  
-mission1.mission:gross_mass (lbm), [157259.59330695]
-mission2.mission:gross_mass (lbm), [119927.78118245]
+mission1.mission:gross_mass (lbm), [157259.59295316]
+mission2.mission:gross_mass (lbm), [119927.78078329]
  
-mission1.mission:fuel_mass (lbm), [26877.74449722]
-mission2.mission:fuel_mass (lbm), [22795.93237272]
+mission1.mission:fuel_mass (lbm), [26877.74434553]
+mission2.mission:fuel_mass (lbm), [22795.93217566]
  
 mission1.aircraft:crew_and_payload:passenger_mass_total (lbm), [26730.]
 mission2.aircraft:crew_and_payload:passenger_mass_total (lbm), [165.]
@@ -883,9 +905,9 @@ mission2.aircraft:crew_and_payload:cargo_mass (lbm), [4077.]
 mission1.aircraft:crew_and_payload:total_payload_mass (lbm), [36477.]
 mission2.aircraft:crew_and_payload:total_payload_mass (lbm), [4277.]
  
-Objective Value (unitless):  [25517.14045572]
-Aircraft1:GROSS_MASS (lbm) [157259.59819579]
-Aircraft1:SWEEP (deg) [23.00000061]
+Objective Value (unitless):  [25517.1402889]
+Aircraft1:GROSS_MASS (lbm) [157259.59382963]
+Aircraft1:SWEEP (deg) [22.99999998]
 </pre></div>
 </div>
 </div>
@@ -894,7 +916,7 @@ Aircraft1:SWEEP (deg) [23.00000061]
 <h2>Theory<a class="headerlink" href="#theory" title="Link to this heading">#</a></h2>
 <p>Each of the two missions in the example are instantiated as a single aviary problems with two AviaryGroups inside of it. Each AviaryGroup has it’s own pre-missions, mission, and post-mission elements. Two get the pre-missions to have the same aircraft design, <code class="docutils literal notranslate"><span class="pre">Aircraft.Design.GROSS_MASS</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.Design.RANGE</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.Wing.SWEEP</span></code>, are promoted out of the pre-missions to a single values. This ensures that the aircrafts in both pre-missions have the same design even though their passenger count and fuel mass are different. There is no post-mission for the example, but if one was required for calculating cost or acoustic constraints, there would need to be two post-mission systems as well.</p>
 <p>Graphs for each mission are created and stored in the run_multimission_example folder. A custom print functions were added to display some important information. The user can see detailed info of each mission result using the <code class="docutils literal notranslate"><span class="pre">prob.model.mission1.list_vars()</span></code> commands listed in the comments at the bottom of the example.</p>
-<p>A number of checks exist in <code class="docutils literal notranslate"><span class="pre">add_aviary_group</span></code> which under the hood calls <code class="docutils literal notranslate"><span class="pre">check_and_preprocess_inputs</span></code> to help the user in the case that incomplete as-flow or design passenger information is provided. This was done to provide backward compatability for older aircraft models which only specify design passenger information.</p>
+<p>After adding all of your Aviary groups, it is important to call <code class="docutils literal notranslate"><span class="pre">check_and_preprocess_inputs</span></code>, which performs a number of checks to help the user in the case that incomplete as-flown or design passenger information is provided. This was done to provide backward compatability for older aircraft models which only specify design passenger information.</p>
 <p>In this example we wanted to compare the same aircraft flying a mission with full passengers vs. a mission with no passengers. However, there are limitations in Aviary’s ability to detect user input vs. default values. So we set the passenger count to one instead. Right now, the only way to set an aircraft to exactly zero passengers is by setting <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.TOTAL_PAYLOAD_MASS</span></code> to zero plus any <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.CARGO_MASS</span></code> being carried. This zeros out passenger and baggage mass regardless of what value is input to <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_PASSENGERS</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_ECONOMY_CLASS</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_BUSINESS_CLASS</span></code>, and <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_FIRST_CLASS</span></code>. Once issue #610 is resolved the user should be able to set passenger and bags mass to exactly zero by setting <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.PASSENGER_PAYLOAD_MASS</span></code> to zero.</p>
 </section>
 <section id="best-pratices">
@@ -920,7 +942,7 @@ prob.model.mission2.list_vars(val=True, units=True, print_arrays=False)
 <span class="kn">from</span><span class="w"> </span><span class="nn">aviary.models.missions.energy_state_default</span><span class="w"> </span><span class="kn">import</span> <span class="n">phase_info</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">aviary.validation_cases.validation_tests</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_flops_inputs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">aviary.variable_info.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProblemType</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">aviary.variable_info.variables</span><span class="w"> </span><span class="kn">import</span> <span class="n">Aircraft</span><span class="p">,</span> <span class="n">Mission</span><span class="p">,</span> <span class="n">Settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">aviary.variable_info.variables</span><span class="w"> </span><span class="kn">import</span> <span class="n">Aircraft</span><span class="p">,</span> <span class="n">Mission</span>
 
 <span class="n">phase_info_mission1</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">phase_info</span><span class="p">)</span>
 <span class="n">phase_info_mission2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">phase_info</span><span class="p">)</span>
@@ -934,13 +956,13 @@ prob.model.mission2.list_vars(val=True, units=True, print_arrays=False)
 <p>In the example, we import a single aircraft configuration (LargeSingleAisle2FLOPS) and then modify it to create a mission1 which carries 162 passengers and mission2, a mission which carries only a single passengers on the same aircraft. The number of seats for passengers in the aircraft, as well as some other systems like passenger airconditioning mass, is set by values of <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.Design.NUM_PASSENGERS</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.Design.NUM_ECONOMY_CLASS</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.Design.NUM_BUSINESS_CLASS</span></code>, and <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.Design.NUM_BUSINESS_CLASS</span></code>. Whereas the actual number of passengers on the flight is specified by variables of <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_PASSENGERS</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_ECONOMY_CLASS</span></code>, <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_BUSINESS_CLASS</span></code>, and <code class="docutils literal notranslate"><span class="pre">Aircraft.CrewPayload.NUM_BUSINESS_CLASS</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">aviary_inputs_mission1</span> <span class="o">=</span> <span class="n">get_flops_inputs</span><span class="p">(</span><span class="s1">&#39;LargeSingleAisle2FLOPS&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">aviary_inputs_mission1</span> <span class="o">=</span> <span class="n">get_flops_inputs</span><span class="p">(</span><span class="s1">'LargeSingleAisle2FLOPS'</span><span class="p">)</span>
 
 <span class="n">aviary_inputs_mission2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">aviary_inputs_mission1</span><span class="p">)</span>
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_PASSENGERS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_ECONOMY_CLASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_BUSINESS_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
-<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_FIRST_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_PASSENGERS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_ECONOMY_CLASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_BUSINESS_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
+<span class="n">aviary_inputs_mission2</span><span class="o">.</span><span class="n">set_val</span><span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">NUM_FIRST_CLASS</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -953,9 +975,11 @@ prob.model.mission2.list_vars(val=True, units=True, print_arrays=False)
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span> <span class="o">=</span> <span class="n">av</span><span class="o">.</span><span class="n">AviaryProblem</span><span class="p">(</span><span class="n">problem_type</span><span class="o">=</span><span class="n">ProblemType</span><span class="o">.</span><span class="n">MULTI_MISSION</span><span class="p">)</span>
 
-<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission1</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission1</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission1</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission1</span><span class="p">)</span>
 
-<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">&#39;mission2&#39;</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission2</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission2</span><span class="p">)</span>
+<span class="n">prob</span><span class="o">.</span><span class="n">add_aviary_group</span><span class="p">(</span><span class="s1">'mission2'</span><span class="p">,</span> <span class="n">aircraft</span><span class="o">=</span><span class="n">aviary_inputs_mission2</span><span class="p">,</span> <span class="n">phase_info</span><span class="o">=</span><span class="n">phase_info_mission2</span><span class="p">)</span>
+
+<span class="n">prob</span><span class="o">.</span><span class="n">check_and_preprocess_inputs</span><span class="p">()</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">build_model</span><span class="p">()</span>
 </pre></div>
@@ -972,35 +996,35 @@ prob.model.mission2.list_vars(val=True, units=True, print_arrays=False)
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span><span class="o">.</span><span class="n">promote_inputs</span><span class="p">(</span>
-    <span class="p">[</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="s1">&#39;mission2&#39;</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="s1">'mission2'</span><span class="p">],</span>
     <span class="p">[</span>
-        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">&#39;Aircraft1:GROSS_MASS&#39;</span><span class="p">),</span>
-        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">RANGE</span><span class="p">,</span> <span class="s1">&#39;Aircraft1:RANGE&#39;</span><span class="p">),</span>
-        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Wing</span><span class="o">.</span><span class="n">SWEEP</span><span class="p">,</span> <span class="s1">&#39;Aircraft1:SWEEP&#39;</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">'Aircraft1:GROSS_MASS'</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">RANGE</span><span class="p">,</span> <span class="s1">'Aircraft1:RANGE'</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Wing</span><span class="o">.</span><span class="n">SWEEP</span><span class="p">,</span> <span class="s1">'Aircraft1:SWEEP'</span><span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">add_design_var_default</span><span class="p">(</span>
-    <span class="s1">&#39;Aircraft1:GROSS_MASS&#39;</span><span class="p">,</span>
+    <span class="s1">'Aircraft1:GROSS_MASS'</span><span class="p">,</span>
     <span class="n">lower</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
     <span class="n">upper</span><span class="o">=</span><span class="mf">900e3</span><span class="p">,</span>
-    <span class="n">units</span><span class="o">=</span><span class="s1">&#39;lbm&#39;</span><span class="p">,</span>
+    <span class="n">units</span><span class="o">=</span><span class="s1">'lbm'</span><span class="p">,</span>
     <span class="n">default_val</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">add_design_var_default</span><span class="p">(</span>
-    <span class="s1">&#39;Aircraft1:SWEEP&#39;</span><span class="p">,</span>
+    <span class="s1">'Aircraft1:SWEEP'</span><span class="p">,</span>
     <span class="n">lower</span><span class="o">=</span><span class="mf">23.0</span><span class="p">,</span>
     <span class="n">upper</span><span class="o">=</span><span class="mf">27.0</span><span class="p">,</span>
-    <span class="n">units</span><span class="o">=</span><span class="s1">&#39;deg&#39;</span><span class="p">,</span>
+    <span class="n">units</span><span class="o">=</span><span class="s1">'deg'</span><span class="p">,</span>
     <span class="n">default_val</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">add_composite_objective</span><span class="p">(</span>
-    <span class="p">(</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
-    <span class="p">(</span><span class="s1">&#39;mission2&#39;</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">'mission2'</span><span class="p">,</span> <span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
     <span class="n">ref</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="c1"># prob.add_composite_objective_adv(missions=[&#39;mission1&#39;, &#39;mission2&#39;], mission_weights=[2,1], outputs=[Mission.FUEL_MASS], outputoutput_weights=[1] ref=1)</span>
+<span class="c1"># prob.add_composite_objective_adv(missions=['mission1', 'mission2'], mission_weights=[2,1], outputs=[Mission.FUEL_MASS], outputoutput_weights=[1] ref=1)</span>
 </pre></div>
 </div>
 </div>
@@ -1011,10 +1035,51 @@ prob.model.mission2.list_vars(val=True, units=True, print_arrays=False)
 <p>Now with the basics complete we can add a driver, set the basic design variables, and setup the aviary model.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span><span class="o">.</span><span class="n">add_driver</span><span class="p">(</span><span class="s1">&#39;IPOPT&#39;</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span><span class="o">.</span><span class="n">add_driver</span><span class="p">(</span><span class="s1">'IPOPT'</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 <span class="n">prob</span><span class="o">.</span><span class="n">add_design_variables</span><span class="p">()</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The following variables have been overridden by the aircraft definition:
+  'aircraft:design:landing_to_takeoff_mass_ratio  0.84  unitless
+  'aircraft:engine:mass  [8071.35]  lbm
+  'aircraft:fuel:auxiliary_fuel_mass_capacity  0.0  lbm
+  'aircraft:fuel:max_capacity_mass  46063.0  lbm
+  'aircraft:fuselage:passenger_compartment_length  98.5  ft
+  'aircraft:fuselage:planform_area  1538.1675  ft**2
+  'aircraft:fuselage:wetted_area  4142.317  ft**2
+  'aircraft:horizontal_tail:wetted_area  707.706  ft**2
+  'aircraft:landing_gear:main_gear_oleo_length  84.0  inch
+  'aircraft:landing_gear:nose_gear_oleo_length  58.8  inch
+  'aircraft:vertical_tail:wetted_area  589.35  ft**2
+  'aircraft:wing:aspect_ratio  9.45  unitless
+  'aircraft:wing:mass  15288.0  lbm
+  'aircraft:wing:wetted_area  2423.02  ft**2
+  'mission:takeoff:lift_over_drag  17.35  unitless
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Warning: Design range 2960.0 differs from target_range 1906.0 (NM).
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The following variables have been overridden by the aircraft definition:
+  'aircraft:design:landing_to_takeoff_mass_ratio  0.84  unitless
+  'aircraft:engine:mass  [8071.35]  lbm
+  'aircraft:fuel:auxiliary_fuel_mass_capacity  0.0  lbm
+  'aircraft:fuel:max_capacity_mass  46063.0  lbm
+  'aircraft:fuselage:passenger_compartment_length  98.5  ft
+  'aircraft:fuselage:planform_area  1538.1675  ft**2
+  'aircraft:fuselage:wetted_area  4142.317  ft**2
+  'aircraft:horizontal_tail:wetted_area  707.706  ft**2
+  'aircraft:landing_gear:main_gear_oleo_length  84.0  inch
+  'aircraft:landing_gear:nose_gear_oleo_length  58.8  inch
+  'aircraft:vertical_tail:wetted_area  589.35  ft**2
+  'aircraft:wing:aspect_ratio  9.45  unitless
+  'aircraft:wing:mass  15288.0  lbm
+  'aircraft:wing:wetted_area  2423.02  ft**2
+  'mission:takeoff:lift_over_drag  17.35  unitless
 </pre></div>
 </div>
 </div>
@@ -1030,67 +1095,48 @@ prob.model.mission2.list_vars(val=True, units=True, print_arrays=False)
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span><span class="o">.</span><span class="n">set_design_range</span><span class="p">((</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="s1">&#39;mission2&#39;</span><span class="p">),</span> <span class="nb">range</span><span class="o">=</span><span class="s1">&#39;Aircraft1:RANGE&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prob</span><span class="o">.</span><span class="n">set_design_range</span><span class="p">((</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="s1">'mission2'</span><span class="p">),</span> <span class="nb">range</span><span class="o">=</span><span class="s1">'Aircraft1:RANGE'</span><span class="p">)</span>
 
 <span class="n">prob</span><span class="o">.</span><span class="n">run_aviary_problem</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total number of variables............................:      192
-                     variables with only lower bounds:      182
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total number of variables............................:      282
+                     variables with only lower bounds:      272
                 variables with lower and upper bounds:       10
                      variables with only upper bounds:        0
-Total number of equality constraints.................:      186
+Total number of equality constraints.................:      276
 Total number of inequality constraints...............:      124
         inequality constraints with only lower bounds:        4
    inequality constraints with lower and upper bounds:      120
         inequality constraints with only upper bounds:        0
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of Iterations....: 44
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Number of Iterations....: 45
 
                                    (scaled)                 (unscaled)
-Objective...............:   2.1871834676333982e+01    2.5517140455722976e+04
-Dual infeasibility......:   1.1100903678686873e-09    1.2951054291801351e-06
-Constraint violation....:   2.4130627404166351e-10    2.4130627404166351e-10
-Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
-Complementarity.........:   3.1624119734245197e-08    3.6894806356619391e-05
-Overall NLP error.......:   3.1624119734245197e-08    3.6894806356619391e-05
+Objective...............:   1.7361570208899735e+02    2.5517140288904084e+04
+Dual infeasibility......:   8.2077431774697183e-10    1.2063317522249794e-07
+Constraint violation....:   1.0520883644946704e-11    1.0520883644946704e-11
+Variable bound violation:   2.1964623897474667e-08    2.1964623897474667e-08
+Complementarity.........:   6.1853509164822459e-08    9.0909097030332103e-06
+Overall NLP error.......:   6.1853509164822459e-08    9.0909097030332103e-06
 
 
-Number of objective function evaluations             = 107
+Number of objective function evaluations             = 85
 Number of objective gradient evaluations             = 38
-Number of equality constraint evaluations            = 107
-Number of inequality constraint evaluations          = 107
-Number of equality constraint Jacobian evaluations   = 48
-Number of inequality constraint Jacobian evaluations = 48
+Number of equality constraint evaluations            = 85
+Number of inequality constraint evaluations          = 85
+Number of equality constraint Jacobian evaluations   = 50
+Number of inequality constraint Jacobian evaluations = 50
 Number of Lagrangian Hessian evaluations             = 0
-Total seconds in IPOPT                               = 34.976
+Total seconds in IPOPT                               = 18.778
 
 EXIT: Optimal Solution Found.
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Optimization Problem -- Optimization using pyOpt_sparse
-================================================================================
-    Objective Function: _objfunc
-
-
-   Objectives
-      Index  Name                           Value
-          0  composite_objective     2.551714E+04
-
-   Variables (c - continuous, i - integer, d - discrete)
-      Index  Name                                       Type      Lower Bound            Value      Upper Bound     Status
-          1  Aircraft1:SWEEP_0                             c     2.300000E+01     2.300000E+01     2.700000E+01          l
-          3  mission1.traj.climb.t_duration_0              c     5.000000E-01     5.000000E-01     1.500000E+00          l
-         66  mission1.traj.descent.t_duration_0            c     5.000000E-01     5.000000E-01     1.500000E+00          l
-         98  mission2.traj.climb.t_duration_0              c     5.000000E-01     5.000000E-01     1.500000E+00          l
-        161  mission2.traj.descent.t_duration_0            c     5.000000E-01     5.000001E-01     1.500000E+00          l
-
-   Constraints (i - inequality, e - equality)
-      Index  Name                                                          Type          Lower           Value           Upper    Status  Lagrange Multiplier (N/A)
-        186  mission1.gross_mass_resid                                        i   0.000000E+00    1.122580E-07    1.000000E+20         l    9.00000E+100
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Aviary run successful.
 </pre></div>
 </div>
 <div class="output text_html">
@@ -1115,52 +1161,52 @@ EXIT: Optimal Solution Found.
 <p>The <code class="docutils literal notranslate"><span class="pre">Aircraft.Avionics.MASS</span></code> also match, indicating that the <code class="docutils literal notranslate"><span class="pre">Aircraft.Design.RANGE</span></code> for both aircraft has been properly set to the same value.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">objective</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;composite_objective&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">objective</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">'composite_objective'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
 <span class="n">printoutputs</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">EMPTY_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">MAIN_GEAR_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">NOSE_GEAR_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">LANDING_TO_TAKEOFF_MASS_RATIO</span><span class="p">,</span> <span class="s1">&#39;unitless&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Avionics</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Furnishings</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_SERVICE_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_MASS_TOTAL</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">CARGO_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
-    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">TOTAL_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">&#39;lbm&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">EMPTY_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">MAIN_GEAR_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">LandingGear</span><span class="o">.</span><span class="n">NOSE_GEAR_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Design</span><span class="o">.</span><span class="n">LANDING_TO_TAKEOFF_MASS_RATIO</span><span class="p">,</span> <span class="s1">'unitless'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Avionics</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">Furnishings</span><span class="o">.</span><span class="n">MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_SERVICE_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">GROSS_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Mission</span><span class="o">.</span><span class="n">FUEL_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_MASS_TOTAL</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">PASSENGER_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">CARGO_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Aircraft</span><span class="o">.</span><span class="n">CrewPayload</span><span class="o">.</span><span class="n">TOTAL_PAYLOAD_MASS</span><span class="p">,</span> <span class="s1">'lbm'</span><span class="p">),</span>
 <span class="p">]</span>
 
 <span class="k">for</span> <span class="n">var</span><span class="p">,</span> <span class="n">units</span> <span class="ow">in</span> <span class="n">printoutputs</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">mission</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;mission1&#39;</span><span class="p">,</span> <span class="s1">&#39;mission2&#39;</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">mission</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'mission1'</span><span class="p">,</span> <span class="s1">'mission2'</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">value</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s1">), </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="n">units</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">mission</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">units</span><span class="si">}</span><span class="s1">), </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> was unavailable. Perhapse it has been promoted to the problem level?&#39;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s1"> was unavailable. Perhapse it has been promoted to the problem level?'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' '</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Objective Value (unitless): &#39;</span><span class="p">,</span> <span class="n">objective</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Aircraft1:GROSS_MASS (lbm)&#39;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;Aircraft1:GROSS_MASS&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;lbm&#39;</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Aircraft1:SWEEP (deg)&#39;</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">&#39;Aircraft1:SWEEP&#39;</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">&#39;deg&#39;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Objective Value (unitless): '</span><span class="p">,</span> <span class="n">objective</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Aircraft1:GROSS_MASS (lbm)'</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">'Aircraft1:GROSS_MASS'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'lbm'</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Aircraft1:SWEEP (deg)'</span><span class="p">,</span> <span class="n">prob</span><span class="o">.</span><span class="n">get_val</span><span class="p">(</span><span class="s1">'Aircraft1:SWEEP'</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s1">'deg'</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mission1.aircraft:design:gross_mass (lbm), [157259.59819579]
-mission2.aircraft:design:gross_mass (lbm), [157259.59819579]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mission1.aircraft:design:gross_mass (lbm), [157259.59382963]
+mission2.aircraft:design:gross_mass (lbm), [157259.59382963]
  
-mission1.aircraft:design:empty_mass (lbm), [87407.23932519]
-mission2.aircraft:design:empty_mass (lbm), [87407.23932519]
+mission1.aircraft:design:empty_mass (lbm), [87407.23912309]
+mission2.aircraft:design:empty_mass (lbm), [87407.23912309]
  
-mission1.aircraft:landing_gear:main_gear_mass (lbm), [5760.73078779]
-mission2.aircraft:landing_gear:main_gear_mass (lbm), [5760.73078779]
+mission1.aircraft:landing_gear:main_gear_mass (lbm), [5760.73063584]
+mission2.aircraft:landing_gear:main_gear_mass (lbm), [5760.73063584]
  
-mission1.aircraft:landing_gear:nose_gear_mass (lbm), [746.57614256]
-mission2.aircraft:landing_gear:nose_gear_mass (lbm), [746.57614256]
+mission1.aircraft:landing_gear:nose_gear_mass (lbm), [746.57612867]
+mission2.aircraft:landing_gear:nose_gear_mass (lbm), [746.57612867]
  
 mission1.aircraft:design:landing_to_takeoff_mass_ratio (unitless), [0.84]
 mission2.aircraft:design:landing_to_takeoff_mass_ratio (unitless), [0.84]
@@ -1174,11 +1220,11 @@ mission2.aircraft:furnishings:mass (lbm), [14690.33988]
 mission1.aircraft:crew_and_payload:passenger_service_mass (lbm), [2524.47559296]
 mission2.aircraft:crew_and_payload:passenger_service_mass (lbm), [2524.47559296]
  
-mission1.mission:gross_mass (lbm), [157259.59330695]
-mission2.mission:gross_mass (lbm), [119927.78118245]
+mission1.mission:gross_mass (lbm), [157259.59295316]
+mission2.mission:gross_mass (lbm), [119927.78078329]
  
-mission1.mission:fuel_mass (lbm), [26877.74449722]
-mission2.mission:fuel_mass (lbm), [22795.93237272]
+mission1.mission:fuel_mass (lbm), [26877.74434553]
+mission2.mission:fuel_mass (lbm), [22795.93217566]
  
 mission1.aircraft:crew_and_payload:passenger_mass_total (lbm), [26730.]
 mission2.aircraft:crew_and_payload:passenger_mass_total (lbm), [165.]
@@ -1192,9 +1238,9 @@ mission2.aircraft:crew_and_payload:cargo_mass (lbm), [4077.]
 mission1.aircraft:crew_and_payload:total_payload_mass (lbm), [36477.]
 mission2.aircraft:crew_and_payload:total_payload_mass (lbm), [4277.]
  
-Objective Value (unitless):  [25517.14045572]
-Aircraft1:GROSS_MASS (lbm) [157259.59819579]
-Aircraft1:SWEEP (deg) [23.00000061]
+Objective Value (unitless):  [25517.1402889]
+Aircraft1:GROSS_MASS (lbm) [157259.59382963]
+Aircraft1:SWEEP (deg) [22.99999998]
 </pre></div>
 </div>
 </div>

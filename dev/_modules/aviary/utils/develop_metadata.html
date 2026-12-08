@@ -35,9 +35,9 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/version_switcher.css?v=516df71e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=3683e473" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/version_switcher.css?v=516df71e" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -56,7 +56,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -506,7 +506,7 @@
 <span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_meta_data</span><span class="p">(</span>
     <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">meta_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
-    <span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;unitless&#39;</span><span class="p">,</span>
+    <span class="n">units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'unitless'</span><span class="p">,</span>
     <span class="n">default_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
     <span class="n">types</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">multivalue</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -515,7 +515,7 @@
     <span class="n">historical_name</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">_check_unique</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add new meta data associated with variables in the Aviary data hierarchy.</span>
 
 <span class="sd">    Parameters</span>
@@ -555,28 +555,20 @@
 <span class="sd">    historical_name : dict or None</span>
 <span class="sd">        dictionary of names that the variable held in prior codes</span>
 
-<span class="sd">        Example: {&quot;FLOPS&quot;:&quot;WTIN.WNGWT&quot;, &quot;GASP&quot;:</span>
-<span class="sd">        &quot;INGASP.WWGHT&quot;}</span>
+<span class="sd">        Example: {'GASP': 'INGASP.SWP_FB', 'FLOPS': 'FUSEIN.SWPLE',}</span>
 
-<span class="sd">        NAMELIST naming convention</span>
-<span class="sd">        &amp;&lt;function_name&gt;.&lt;namelist_name&gt;.&lt;var_name&gt;</span>
+<span class="sd">        NAMELIST naming convention:</span>
+<span class="sd">            &lt;namelist_name&gt;.&lt;var_name&gt;</span>
 
-<span class="sd">        Example: &amp;DEFINE.CONFIN.GW</span>
-<span class="sd">            represents the GW variable of the CONFIN namelist as defined in</span>
-<span class="sd">            the DEFINE subroutine</span>
+<span class="sd">        Example: FUSEIN.SWPLE</span>
+<span class="sd">            represents the SWPLE variable of the FUSEIN namelist as defined in</span>
+<span class="sd">            the DEFINE subroutine of FLOPS</span>
 
-<span class="sd">        COMMON block naming convention, including aliases:</span>
-<span class="sd">        &lt;block_name&gt;.&lt;var_name&gt;</span>
+<span class="sd">        All other variables:</span>
+<span class="sd">            &lt;var_name&gt;</span>
 
-<span class="sd">        Example: CONFIG.GW</span>
-<span class="sd">            represents the GW variable of the CONFIG common block</span>
-
-<span class="sd">        Local variable naming convention, including equivalence statements, parameters,</span>
-<span class="sd">        and other local declarations:</span>
-<span class="sd">        ~&lt;function_name&gt;.&lt;var_name&gt;</span>
-
-<span class="sd">        Example: ~ANALYS.GWTOL</span>
-<span class="sd">            represents the GWTOL variable of the ANALYS subroutine</span>
+<span class="sd">        Example: WCAN</span>
+<span class="sd">            represents the WCAN variable in FLOPS</span>
 
 <span class="sd">    _check_unique : bool</span>
 <span class="sd">        private use only flag that tells whether to check the meta_data for the</span>
@@ -593,17 +585,17 @@
 <span class="sd">    None</span>
 <span class="sd">        No exceptions raised by this method, although other methods called within may</span>
 <span class="sd">        raise exceptions.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">meta_data</span> <span class="ow">and</span> <span class="n">_check_unique</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s1">&#39;You added the variable </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> to a variable metadata dictionary via the &#39;</span>
-            <span class="sa">f</span><span class="s1">&#39;add_meta_data function, but </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> already was present in the dictionary. &#39;</span>
-            <span class="s1">&#39;If you are sure you want to overwrite this variable, call the &#39;</span>
-            <span class="s1">&#39;update_meta_data function instead.&#39;</span>
+            <span class="sa">f</span><span class="s1">'You added the variable </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> to a variable metadata dictionary via the '</span>
+            <span class="sa">f</span><span class="s1">'add_meta_data function, but </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> already was present in the dictionary. '</span>
+            <span class="s1">'If you are sure you want to overwrite this variable, call the '</span>
+            <span class="s1">'update_meta_data function instead.'</span>
         <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">units</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">units</span> <span class="o">=</span> <span class="s1">&#39;unitless&#39;</span>
+        <span class="n">units</span> <span class="o">=</span> <span class="s1">'unitless'</span>
 
     <span class="k">if</span> <span class="n">types</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">default_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
@@ -615,13 +607,13 @@
         <span class="n">types</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">default_value</span><span class="p">)</span>
 
     <span class="n">meta_data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;historical_name&#39;</span><span class="p">:</span> <span class="n">historical_name</span><span class="p">,</span>
-        <span class="s1">&#39;units&#39;</span><span class="p">:</span> <span class="n">units</span><span class="p">,</span>
-        <span class="s1">&#39;desc&#39;</span><span class="p">:</span> <span class="n">desc</span><span class="p">,</span>
-        <span class="s1">&#39;option&#39;</span><span class="p">:</span> <span class="n">option</span><span class="p">,</span>
-        <span class="s1">&#39;default_value&#39;</span><span class="p">:</span> <span class="n">default_value</span><span class="p">,</span>
-        <span class="s1">&#39;types&#39;</span><span class="p">:</span> <span class="n">types</span><span class="p">,</span>
-        <span class="s1">&#39;multivalue&#39;</span><span class="p">:</span> <span class="n">multivalue</span><span class="p">,</span>
+        <span class="s1">'historical_name'</span><span class="p">:</span> <span class="n">historical_name</span><span class="p">,</span>
+        <span class="s1">'units'</span><span class="p">:</span> <span class="n">units</span><span class="p">,</span>
+        <span class="s1">'desc'</span><span class="p">:</span> <span class="n">desc</span><span class="p">,</span>
+        <span class="s1">'option'</span><span class="p">:</span> <span class="n">option</span><span class="p">,</span>
+        <span class="s1">'default_value'</span><span class="p">:</span> <span class="n">default_value</span><span class="p">,</span>
+        <span class="s1">'types'</span><span class="p">:</span> <span class="n">types</span><span class="p">,</span>
+        <span class="s1">'multivalue'</span><span class="p">:</span> <span class="n">multivalue</span><span class="p">,</span>
     <span class="p">}</span></div>
 
 
@@ -631,7 +623,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">update_meta_data</span><span class="p">(</span>
     <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">meta_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
-    <span class="n">units</span><span class="o">=</span><span class="s1">&#39;unitless&#39;</span><span class="p">,</span>
+    <span class="n">units</span><span class="o">=</span><span class="s1">'unitless'</span><span class="p">,</span>
     <span class="n">desc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">default_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
     <span class="n">option</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -639,7 +631,7 @@
     <span class="n">multivalue</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">historical_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Update existing meta data associated with variables in the Aviary data hierarchy.</span>
 
 <span class="sd">    Parameters</span>
@@ -676,8 +668,8 @@
 <span class="sd">    historical_name : dict or None</span>
 <span class="sd">        dictionary of names that the variable held in prior codes</span>
 
-<span class="sd">        Example: {&quot;FLOPS&quot;:&quot;WTIN.WNGWT&quot;, &quot;GASP&quot;:</span>
-<span class="sd">        &quot;INGASP.WWGHT&quot;}</span>
+<span class="sd">        Example: {"FLOPS":"WTIN.WNGWT", "GASP":</span>
+<span class="sd">        "INGASP.WWGHT"}</span>
 
 <span class="sd">        NAMELIST naming convention</span>
 <span class="sd">        &amp;&lt;function_name&gt;.&lt;namelist_name&gt;.&lt;var_name&gt;</span>
@@ -709,13 +701,13 @@
 <span class="sd">    None</span>
 <span class="sd">        No exceptions raised by this method, although other methods called within may</span>
 <span class="sd">        raise exceptions.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">meta_data</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s1">&#39;You provided the variable </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> to a variable metadata dictionary via the &#39;</span>
-            <span class="sa">f</span><span class="s1">&#39;update_meta_data function, but </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> does not exist in the dictionary. If &#39;</span>
-            <span class="s1">&#39;you are sure you want to add this variable to the dictionary, call the &#39;</span>
-            <span class="s1">&#39;add_meta_data function instead.&#39;</span>
+            <span class="sa">f</span><span class="s1">'You provided the variable </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> to a variable metadata dictionary via the '</span>
+            <span class="sa">f</span><span class="s1">'update_meta_data function, but </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> does not exist in the dictionary. If '</span>
+            <span class="s1">'you are sure you want to add this variable to the dictionary, call the '</span>
+            <span class="s1">'add_meta_data function instead.'</span>
         <span class="p">)</span>
 
     <span class="n">add_meta_data</span><span class="p">(</span>
